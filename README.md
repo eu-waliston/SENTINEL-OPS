@@ -1,7 +1,7 @@
 # 🚔 SentinelOps
 
 <p align="center">
-  <img src="./docs/logo.png" width="180" alt="SentinelOps Logo">
+  <img width="180" alt="Image" src="https://github.com/user-attachments/assets/cf3cfd4b-a6de-4cba-a517-4d6ee732cc53"  alt="SentinelOps Logo">
 </p>
 
 <h3 align="center">
