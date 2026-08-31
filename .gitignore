@@ -1,0 +1,233 @@
+# ============================================================
+# SISTEMA - .gitignore
+# Projeto MERN
+# ============================================================
+
+
+# ============================================================
+# NODE / NPM / YARN / PNPM
+# ============================================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.npm/
+.yarn/
+.pnpm-store/
+
+package-lock.json
+# Se quiser versionar o package-lock.json, remova a linha acima.
+
+
+# ============================================================
+# ENVIRONMENT VARIABLES
+# ============================================================
+
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+.env.*
+!.env.example
+
+
+# ============================================================
+# BACKEND
+# ============================================================
+
+back/node_modules/
+back/dist/
+back/build/
+back/.cache/
+back/coverage/
+back/.nyc_output/
+
+# Logs
+back/logs/
+back/*.log
+
+
+# ============================================================
+# FRONTEND
+# ============================================================
+
+front/node_modules/
+front/dist/
+front/build/
+front/.cache/
+front/.vite/
+front/coverage/
+
+# Logs
+front/logs/
+front/*.log
+
+
+# ============================================================
+# TESTES / COBERTURA
+# ============================================================
+
+coverage/
+.nyc_output/
+*.lcov
+
+
+# ============================================================
+# DATABASE / MONGODB
+# ============================================================
+
+# Dados locais do MongoDB
+data/
+mongo-data/
+mongodb-data/
+
+# Dumps
+*.dump
+*.bson
+
+# MongoDB local
+*.wt
+
+
+# ============================================================
+# DOCKER
+# ============================================================
+
+# Volumes locais
+docker-data/
+docker-volumes/
+
+# Arquivos de override locais
+docker-compose.override.yml
+
+
+# ============================================================
+# DOCUMENTAÇÃO
+# ============================================================
+
+# Arquivos temporários da documentação
+docs/~*
+docs/.~lock.*
+docs/*.tmp
+
+# Exportações temporárias
+docs/temp/
+docs/tmp/
+
+
+# ============================================================
+# SISTEMA OPERACIONAL
+# ============================================================
+
+# Linux
+*~
+.directory
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+
+# ============================================================
+# EDITORES / IDEs
+# ============================================================
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# JetBrains / IntelliJ / WebStorm
+.idea/
+*.iml
+
+# Sublime
+*.sublime-project
+*.sublime-workspace
+
+
+# ============================================================
+# TYPESCRIPT
+# ============================================================
+
+*.tsbuildinfo
+
+
+# ============================================================
+# CACHE
+# ============================================================
+
+.cache/
+.temp/
+.tmp/
+temp/
+tmp/
+
+
+# ============================================================
+# LOGS
+# ============================================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+
+# ============================================================
+# SECRETS / CREDENTIALS
+# ============================================================
+
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+credentials.json
+service-account.json
+secrets.json
+
+
+# ============================================================
+# UPLOADS / ARQUIVOS GERADOS
+# ============================================================
+
+uploads/
+back/uploads/
+front/uploads/
+
+generated/
+back/generated/
+front/generated/
+
+
+# ============================================================
+# BACKUPS
+# ============================================================
+
+*.bak
+*.backup
+*.old
+
+
+# ============================================================
+# ARQUIVOS DE TESTE LOCAIS
+# ============================================================
+
+test-output/
+screenshots/
