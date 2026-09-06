@@ -1,59 +1,57 @@
-import { useEffect, useState } from "react";
-
-import { getHealth } from "./services/health.service";
-import type { HealthResponse } from "./services/health.service";
-
-import "./index.css";
+import { useAuth } from "./contexts/AuthContext";
+import Login from "./pages/Login";
 
 function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null);
-  const [error, setError] = useState(false);
+  const {
+    user,
+    loading,
+    logout
+  } = useAuth();
 
-  useEffect(() => {
-    async function checkApi() {
-      try {
-        const data = await getHealth();
-        setHealth(data);
-      } catch (error) {
-        console.error("Erro ao consultar API:", error);
-        setError(true);
-      }
-    }
+  if (loading) {
+    return (
+      <main className="loading-screen">
+        <h1>🚔 SentinelOps</h1>
+        <p>Inicializando sistema...</p>
+      </main>
+    );
+  }
 
-    checkApi();
-  }, []);
+  if (!user) {
+    return <Login />;
+  }
 
   return (
     <main>
-      <h1>🚔 SentinelOps</h1>
-
-      <p>
-        Plataforma inteligente de gestão de ocorrências,
-        informações operacionais e análise de dados.
-      </p>
-
-      {health && (
-        <section>
-          <h2>🟢 Sistema Operacional</h2>
-
-          <p>API: {health.status}</p>
-          <p>Banco de dados: {health.database}</p>
-          <p>
-            Última verificação:{" "}
-            {new Date(health.timestamp).toLocaleString("pt-BR")}
-          </p>
-        </section>
-      )}
-
-      {error && (
-        <section>
-          <h2>🔴 Sistema Indisponível</h2>
+      <header className="dashboard-header">
+        <div>
+          <h1>🚔 SentinelOps</h1>
 
           <p>
-            Não foi possível estabelecer comunicação com a API.
+            Bem-vindo, {user.name}
           </p>
-        </section>
-      )}
+        </div>
+
+        <button onClick={logout}>
+          Sair
+        </button>
+      </header>
+
+      <section className="dashboard-card">
+        <h2>🟢 Sistema autenticado</h2>
+
+        <p>
+          Usuário: {user.email}
+        </p>
+
+        <p>
+          Perfil: {user.role}
+        </p>
+
+        <p>
+          Sessão ativa.
+        </p>
+      </section>
     </main>
   );
 }
