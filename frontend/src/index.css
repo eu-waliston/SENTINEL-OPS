@@ -215,6 +215,9 @@ section::before {
 
 .users-page {
   margin-top: 30px;
+
+   width: min(100%, 950px);
+  padding: 28px;
 }
 
 .page-header {
@@ -424,3 +427,4 @@ section::before {
     min-width: 800px;
   }
 }
+
