@@ -1,3 +1,28 @@
+import {
+  // 2xx
+  ok,
+  created,
+  noContent,
+
+  // 4xx
+  badRequest,
+  unauthorized,
+  forbidden,
+  notFound,
+  methodNotAllowed,
+  conflict,
+  unprocessableEntity,
+  tooManyRequests,
+
+  // 5xx
+  serverError,
+  notImplemented,
+  badGateway,
+  serviceUnavailable,
+  gatewayTimeout
+} from "../utils/http.response.js";
+
+
 import { NextFunction, Request, Response } from "express";
 import { UserRole } from "../models/user.model.js";
 
@@ -8,20 +33,14 @@ export function requireRole(...allowedRoles: UserRole[]) {
     next: NextFunction
   ): void => {
     if (!req.user) {
-      res.status(401).json({
-        success: false,
-        message: "Usuário não autenticado."
-      });
 
-      return;
+      unauthorized(res);
+      return
     }
 
     if (!allowedRoles.includes(req.user.role)) {
-      res.status(403).json({
-        success: false,
-        message: "Usuário não possui permissão para esta ação."
-      });
 
+      forbidden(res)
       return;
     }
 

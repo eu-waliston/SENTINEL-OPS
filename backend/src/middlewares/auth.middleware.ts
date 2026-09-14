@@ -2,6 +2,30 @@ import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { AuthUser } from "../types/auth.types.js";
 
+import {
+  // 2xx
+  ok,
+  created,
+  noContent,
+
+  // 4xx
+  badRequest,
+  unauthorized,
+  forbidden,
+  notFound,
+  methodNotAllowed,
+  conflict,
+  unprocessableEntity,
+  tooManyRequests,
+
+  // 5xx
+  serverError,
+  notImplemented,
+  badGateway,
+  serviceUnavailable,
+  gatewayTimeout
+} from "../utils/http.response.js";
+
 export function authMiddleware(
   req: Request,
   res: Response,
@@ -11,10 +35,7 @@ export function authMiddleware(
     const authorization = req.headers.authorization;
 
     if (!authorization) {
-      res.status(401).json({
-        success: false,
-        message: "Token de autenticação não informado."
-      });
+      unauthorized(res);
 
       return;
     }
@@ -22,10 +43,7 @@ export function authMiddleware(
     const [type, token] = authorization.split(" ");
 
     if (type !== "Bearer" || !token) {
-      res.status(401).json({
-        success: false,
-        message: "Formato de autenticação inválido."
-      });
+      unauthorized(res);
 
       return;
     }
@@ -33,10 +51,7 @@ export function authMiddleware(
     const secret = process.env.JWT_ACCESS_SECRET;
 
     if (!secret) {
-      res.status(500).json({
-        success: false,
-        message: "JWT_ACCESS_SECRET não configurado."
-      });
+      serverError(res)
 
       return;
     }
@@ -50,9 +65,6 @@ export function authMiddleware(
 
     next();
   } catch (error) {
-    res.status(401).json({
-      success: false,
-      message: "Token inválido ou expirado."
-    });
+    unauthorized(res);
   }
 }

@@ -5,17 +5,38 @@ import {
   refreshAccessToken
 } from "../services/auth.service.js";
 
+import {
+    // 2xx
+    ok,
+    created,
+    noContent,
+
+    // 4xx
+    badRequest,
+    unauthorized,
+    forbidden,
+    notFound,
+    methodNotAllowed,
+    conflict,
+    unprocessableEntity,
+    tooManyRequests,
+
+    // 5xx
+    serverError,
+    notImplemented,
+    badGateway,
+    serviceUnavailable,
+    gatewayTimeout
+} from "../utils/http.response.js";
+
+
 export async function register(
   req: Request,
   res: Response
 ): Promise<void> {
   const user = await registerUser(req.body);
 
-  res.status(201).json({
-    success: true,
-    message: "Usuário criado com sucesso.",
-    data: user
-  });
+  created(res, user)
 }
 
 export async function login(
@@ -26,29 +47,18 @@ export async function login(
 
   const result = await loginUser(email, password);
 
-  res.status(200).json({
-    success: true,
-    message: "Login realizado com sucesso.",
-    data: result
-  });
+  ok(res,result)
 }
 
 export async function refresh(req: Request, res: Response): Promise<void> {
   const { refreshToken } = req.body;
 
   if (!refreshToken) {
-    res.status(400).json({
-      success: false,
-      message: "Refresh token não informado!"
-    });
+    badRequest(res)
     return;
   }
 
   const result = await refreshAccessToken(refreshToken);
 
-  res.status(200).json({
-    success: true,
-    message: "Access token renovado com sucesso.",
-    data: result
-  });
+  ok(res, result)
 }

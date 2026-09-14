@@ -1,5 +1,6 @@
 import { useAuth } from "./contexts/AuthContext";
 import Login from "./pages/Login";
+import Users from "./pages/Users";
 
 function App() {
   const {
@@ -37,21 +38,7 @@ function App() {
         </button>
       </header>
 
-      <section className="dashboard-card">
-        <h2>🟢 Sistema autenticado</h2>
-
-        <p>
-          Usuário: {user.email}
-        </p>
-
-        <p>
-          Perfil: {user.role}
-        </p>
-
-        <p>
-          Sessão ativa.
-        </p>
-      </section>
+      <Users />
     </main>
   );
 }

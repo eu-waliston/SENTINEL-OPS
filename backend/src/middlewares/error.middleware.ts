@@ -1,5 +1,29 @@
 import { Request, Response, NextFunction } from "express";
 
+import {
+  // 2xx
+  ok,
+  created,
+  noContent,
+
+  // 4xx
+  badRequest,
+  unauthorized,
+  forbidden,
+  notFound,
+  methodNotAllowed,
+  conflict,
+  unprocessableEntity,
+  tooManyRequests,
+
+  // 5xx
+  serverError,
+  notImplemented,
+  badGateway,
+  serviceUnavailable,
+  gatewayTimeout
+} from "../utils/http.response.js";
+
 export function errorMiddleware(
     error: Error,
     _req: Request,
@@ -7,9 +31,5 @@ export function errorMiddleware(
     next: NextFunction
 ): void {
     console.log(error);
-
-    res.status(500).json({
-        success: false,
-        message: "Erro interno do servidor."
-    })
+    serverError(res)
 }
