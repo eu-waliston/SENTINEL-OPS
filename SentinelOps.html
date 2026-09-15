@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelOps — Plataforma Inteligente de Gestão de Ocorrências</title>
+  <meta name="description" content="SentinelOps: plataforma MERN para gestão de ocorrências, consulta de veículos, inteligência operacional e análise de dados." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060a12;
+      --bg-2: #0a101c;
+      --surface: #0e1626;
+      --surface-2: #121c30;
+      --border: #1c2942;
+      --border-glow: #2563eb33;
+      --text: #e8eef8;
+      --muted: #8ea0bd;
+      --primary: #3b82f6;
+      --primary-2: #60a5fa;
+      --accent: #22d3ee;
+      --accent-2: #a78bfa;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --grad: linear-gradient(135deg, #3b82f6 0%, #22d3ee 50%, #a78bfa 100%);
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grid de fundo */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 40%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+    .glow-1 { width: 600px; height: 600px; background: #1e40af; top: -250px; left: -150px; }
+    .glow-2 { width: 500px; height: 500px; background: #0891b2; top: 100px; right: -200px; opacity: 0.35; }
+    .glow-3 { width: 500px; height: 500px; background: #6d28d9; bottom: 10%; left: 40%; opacity: 0.18; }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 14px 0;
+      transition: all 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(6,10,18,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo-mark {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 0 24px rgba(59,130,246,0.5);
+    }
+    .logo span { color: var(--primary-2); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(59,130,246,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 34px rgba(59,130,246,0.55);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      background: rgba(59,130,246,0.1);
+      border-color: var(--primary);
+    }
+    .btn-lg { padding: 15px 32px; font-size: 1rem; }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px; height: 40px;
+      border-radius: 9px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 170px 0 100px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 100px;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.3);
+      color: var(--primary-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .dot-pulse {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16,185,129,0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 24px;
+    }
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 70px;
+    }
+
+    /* Mockup dashboard */
+    .mockup {
+      max-width: 940px;
+      margin: 0 auto;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
+      box-shadow: 0 40px 100px -30px rgba(0,0,0,0.9), 0 0 0 1px rgba(59,130,246,0.08);
+      overflow: hidden;
+    }
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .mockup-bar i {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      display: block;
+    }
+    .mockup-bar .url {
+      margin-left: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(0,0,0,0.3);
+      padding: 4px 14px;
+      border-radius: 6px;
+      flex: 1;
+      text-align: center;
+    }
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      min-height: 380px;
+    }
+    .mock-side {
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(0,0,0,0.2);
+    }
+    .mock-side div {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .mock-side div.active {
+      background: rgba(59,130,246,0.14);
+      color: var(--primary-2);
+      font-weight: 600;
+      border: 1px solid rgba(59,130,246,0.2);
+    }
+    .mock-main { padding: 22px; text-align: left; }
+    .mock-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .mock-stat {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+    }
+    .mock-stat small {
+      color: var(--muted);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    .mock-stat b {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-top: 5px;
+      letter-spacing: -0.02em;
+    }
+    .mock-chart {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 18px;
+      background: rgba(255,255,255,0.02);
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .bar {
+      flex: 1;
+      border-radius: 6px 6px 0 0;
+      background: var(--grad);
+      opacity: 0.85;
+      animation: grow 1.4s cubic-bezier(0.16,1,0.3,1) backwards;
+    }
+    @keyframes grow { from { height: 0 !important; opacity: 0; } }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 95px 0; position: relative; z-index: 2; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
+    .sec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--primary-2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .sec-head p { color: var(--muted); font-size: 1.03rem; }
+
+    /* Feature grid */
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+    .card {
+      background: linear-gradient(160deg, var(--surface) 0%, var(--bg-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(59,130,246,0.45);
+      box-shadow: 0 20px 50px -20px rgba(59,130,246,0.35);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .card ul {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .card ul li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-left: 20px;
+      position: relative;
+    }
+    .card ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Intel diagram */
+    .intel-box {
+      background: linear-gradient(160deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .flow-node {
+      padding: 13px 26px;
+      border-radius: 11px;
+      background: rgba(59,130,246,0.09);
+      border: 1px solid rgba(59,130,246,0.3);
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-width: 170px;
+      text-align: center;
+      color: var(--primary-2);
+    }
+    .flow-arrow { color: var(--muted); font-size: 1.1rem; }
+    .intel-text h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .intel-text p { color: var(--muted); margin-bottom: 22px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip {
+      padding: 7px 15px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Tech stack */
+    .tech-cat { margin-bottom: 34px; }
+    .tech-cat h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 11px; }
+    .tech-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.25s;
+    }
+    .tech-item:hover {
+      border-color: var(--primary);
+      color: var(--primary-2);
+      transform: translateY(-2px);
+    }
+
+    /* Arch / code block */
+    .code-block {
+      background: #05080f;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      line-height: 1.85;
+      overflow-x: auto;
+      color: var(--muted);
+    }
+    .code-block .k { color: var(--accent-2); }
+    .code-block .s { color: var(--accent); }
+    .code-block .c { color: #4a5a75; }
+
+    /* Roadmap */
+    .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .rm-card {
+      background: linear-gradient(160deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .rm-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rm-card h3 .ver {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(59,130,246,0.15);
+      color: var(--primary-2);
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+    .rm-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .rm-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .rm-check {
+      width: 18px; height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      font-size: 0.65rem;
+    }
+    .rm-check.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    /* Security */
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .sec-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 18px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .sec-item .ic {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(16,185,129,0.12);
+      border: 1px solid rgba(16,185,129,0.25);
+      flex-shrink: 0;
+    }
+
+    /* Notice */
+    .notice {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      padding: 20px 24px;
+      border-radius: 13px;
+      background: rgba(245,158,11,0.07);
+      border: 1px solid rgba(245,158,11,0.28);
+      color: #fcd9a0;
+      font-size: 0.9rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 70px 40px;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 80% 120% at 50% 0%, rgba(59,130,246,0.16), transparent 70%),
+        linear-gradient(160deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta h2 { margin-bottom: 14px; }
+    .cta p { color: var(--muted); max-width: 520px; margin: 0 auto 32px; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0 34px;
+      margin-top: 60px;
+      position: relative;
+      z-index: 2;
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .foot-inner p { color: var(--muted); font-size: 0.85rem; }
+    .foot-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .intel-box { grid-template-columns: 1fr; gap: 34px; padding: 28px; }
+      .mockup-body { grid-template-columns: 1fr; }
+      .mock-side { display: none; }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 66px; left: 4%; right: 4%;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        gap: 14px;
+        box-shadow: 0 24px 50px -12px rgba(0,0,0,0.8);
+      }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }
+      .hero { padding: 130px 0 70px; }
+      section { padding: 65px 0; }
+      .mock-stats { grid-template-columns: 1fr; }
+      .cta { padding: 45px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="glow glow-3"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">🚔</span>
+        Sentinel<span>Ops</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
+        <li><a href="#inteligencia">Inteligência</a></li>
+        <li><a href="#tecnologias">Tecnologias</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+      </ul>
+      <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-primary nav-cta">
+        ⭐ Ver no GitHub
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge">
+        <span class="dot-pulse"></span>
+        Stack MERN · Open Source · Educacional
+      </div>
+      <h1>
+        Gestão de ocorrências com<br />
+        <span class="grad-text">inteligência operacional</span>
+      </h1>
+      <p class="lead">
+        O <strong>SentinelOps</strong> centraliza registros de ocorrências, consultas de veículos,
+        gerenciamento de informações e análise inteligente de dados em uma única plataforma moderna.
+      </p>
+      <div class="hero-actions">
+        <a href="#funcionalidades" class="btn btn-primary btn-lg">Explorar recursos →</a>
+        <a href="#sobre" class="btn btn-ghost btn-lg">📖 Sobre o projeto</a>
+      </div>
+
+      <!-- Mockup -->
+      <div class="mockup reveal">
+        <div class="mockup-bar">
+          <i style="background:#ef4444"></i>
+          <i style="background:#f59e0b"></i>
+          <i style="background:#10b981"></i>
+          <span class="url">sentinelops.app/dashboard</span>
+        </div>
+        <div class="mockup-body">
+          <aside class="mock-side">
+            <div class="active">📊 Dashboard</div>
+            <div>🚗 Veículos</div>
+            <div>📝 Ocorrências</div>
+            <div>👤 Pessoas</div>
+            <div>🗺️ Geolocalização</div>
+            <div>🔎 Inteligência</div>
+          </aside>
+          <div class="mock-main">
+            <div class="mock-stats">
+              <div class="mock-stat"><small>Ocorrências</small><b>1.284</b></div>
+              <div class="mock-stat"><small>Veículos</small><b>642</b></div>
+              <div class="mock-stat"><small>Registros hoje</small><b>37</b></div>
+            </div>
+            <div class="mock-chart">
+              <div class="bar" style="height:45%;animation-delay:.1s"></div>
+              <div class="bar" style="height:70%;animation-delay:.2s"></div>
+              <div class="bar" style="height:55%;animation-delay:.3s"></div>
+              <div class="bar" style="height:90%;animation-delay:.4s"></div>
+              <div class="bar" style="height:65%;animation-delay:.5s"></div>
+              <div class="bar" style="height:80%;animation-delay:.6s"></div>
+              <div class="bar" style="height:50%;animation-delay:.7s"></div>
+              <div class="bar" style="height:95%;animation-delay:.8s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// sobre o projeto</span>
+        <h2>Uma plataforma para organizar e analisar</h2>
+        <p>
+          Desenvolvido com a stack <strong>MERN</strong> (MongoDB, Express, React e Node.js),
+          o SentinelOps demonstra como tecnologias modernas podem auxiliar na organização de
+          grandes volumes de dados, facilitando consultas, relatórios e identificação de padrões.
+        </p>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card reveal">
+          <div class="card-icon">🚗</div>
+          <h3>Veículos</h3>
+          <p>Consulta por placa, modelo, marca, cor, chassi e histórico relacionado.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">📄</div>
+          <h3>Ocorrências</h3>
+          <p>Registro completo com local, categoria, envolvidos e anexos.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">👤</div>
+          <h3>Pessoas</h3>
+          <p>Cadastro de indivíduos e relacionamento com ocorrências.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🗺️</div>
+          <h3>Geolocalização</h3>
+          <p>Mapas interativos com distribuição e concentração de registros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section id="funcionalidades">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// funcionalidades</span>
+        <h2>Tudo o que a plataforma oferece</h2>
+        <p>Módulos pensados para cobrir o ciclo completo de gestão operacional.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card reveal">
+          <div class="card-icon">🔐</div>
+          <h3>Autenticação e Segurança</h3>
+          <p>Controle de acesso robusto com diferentes níveis de permissão.</p>
+          <ul>
+            <li>Login com autenticação JWT</li>
+            <li>Controle de permissões</li>
+            <li>Registro de auditoria</li>
+            <li>Histórico de ações</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon">🚗</div>
+          <h3>Gestão de Veículos</h3>
+          <p>Consulta rápida e associação com ocorrências registradas.</p>
+          <ul>
+            <li>Cadastro de veículos</li>
+            <li>Consulta por placa / chassi</li>
+            <li>Histórico de movimentações</li>
+            <li>Associação com ocorrências</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon">📝</div>
+          <h3>Gestão de Ocorrências</h3>
+          <p>Registro completo com categorização e arquivos anexados.</p>
+          <ul>
+            <li>Roubo · Furto · Desaparecimento</li>
+            <li>Acidentes e outros registros</li>
+            <li>Pessoas e veículos envolvidos</li>
+            <li>Upload de arquivos</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon">📄</div>
+          <h3>Boletins de Ocorrência</h3>
+          <p>Criação, edição e exportação de documentos oficiais.</p>
+          <ul>
+            <li>Criação e atualização</li>
+            <li>Histórico de alterações</li>
+            <li>Upload de documentos</li>
+            <li>Exportação em PDF</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon">📊</div>
+          <h3>Dashboard Analítico</h3>
+          <p>Indicadores e visualizações para tomada de decisão.</p>
+          <ul>
+            <li>Total de ocorrências</li>
+            <li>Categorias mais frequentes</li>
+            <li>Gráficos e tabelas</li>
+            <li>Análise temporal</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon">🤖</div>
+          <h3>Inteligência Artificial</h3>
+          <p>Recursos planejados para análise automatizada de dados.</p>
+          <ul>
+            <li>Resumo automático de registros</li>
+            <li>Identificação de padrões</li>
+            <li>Classificação inteligente</li>
+            <li>Assistente de análise</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTELIGÊNCIA -->
+  <section id="inteligencia">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// módulo de inteligência</span>
+        <h2>Conexões que revelam padrões</h2>
+        <p>O sistema identifica relações entre pessoas, ocorrências, veículos e locais.</p>
+      </div>
+
+      <div class="intel-box reveal">
+        <div class="flow">
+          <div class="flow-node">👤 Pessoa</div>
+          <span class="flow-arrow">↓</span>
+          <div class="flow-node">📝 Ocorrência</div>
+          <span class="flow-arrow">↓</span>
+          <div class="flow-node">🚗 Veículo</div>
+          <span class="flow-arrow">↓</span>
+          <div class="flow-node">📍 Local</div>
+        </div>
+        <div class="intel-text">
+          <h3>Análise de vínculos</h3>
+          <p>
+            A partir das conexões entre entidades, o SentinelOps possibilita encontrar
+            veículos recorrentes, locais com maior incidência e relações entre registros.
+          </p>
+          <div class="chips">
+            <span class="chip">Veículos recorrentes</span>
+            <span class="chip">Áreas de incidência</span>
+            <span class="chip">Relações entre registros</span>
+            <span class="chip">Análise temporal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGIAS -->
+  <section id="tecnologias">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// tecnologias</span>
+        <h2>Stack moderna e escalável</h2>
+        <p>Ferramentas escolhidas para performance, segurança e produtividade.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="tech-cat">
+          <h4>Frontend</h4>
+          <div class="tech-list">
+            <span class="tech-item">⚛️ React</span>
+            <span class="tech-item">🔷 TypeScript</span>
+            <span class="tech-item">⚡ Vite</span>
+            <span class="tech-item">🎨 TailwindCSS</span>
+            <span class="tech-item">🔄 React Query</span>
+            <span class="tech-item">📊 Recharts</span>
+            <span class="tech-item">🗺️ Leaflet</span>
+          </div>
+        </div>
+
+        <div class="tech-cat">
+          <h4>Backend</h4>
+          <div class="tech-list">
+            <span class="tech-item">🟢 Node.js</span>
+            <span class="tech-item">🚂 Express</span>
+            <span class="tech-item">🔷 TypeScript</span>
+            <span class="tech-item">🍃 Mongoose</span>
+            <span class="tech-item">🔑 JWT</span>
+            <span class="tech-item">🔒 Bcrypt</span>
+          </div>
+        </div>
+
+        <div class="tech-cat">
+          <h4>Banco de Dados & DevOps</h4>
+          <div class="tech-list">
+            <span class="tech-item">🍃 MongoDB</span>
+            <span class="tech-item">🐳 Docker</span>
+            <span class="tech-item">🐙 GitHub Actions</span>
+            <span class="tech-item">🌐 Nginx</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:50px" class="reveal">
+        <div class="code-block">
+<span class="c">// 🏗️ Arquitetura</span>
+sentinelops/
+├── <span class="k">backend</span>/        <span class="c">→ Node.js · Express · TypeScript · MongoDB</span>
+├── <span class="k">frontend</span>/       <span class="c">→ React · TypeScript · TailwindCSS</span>
+├── <span class="k">docs</span>/           <span class="c">→ Documentação</span>
+├── <span class="s">docker-compose.yml</span>
+├── <span class="s">README.md</span>
+└── <span class="s">.env.example</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGURANÇA -->
+  <section id="seguranca">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// segurança e privacidade</span>
+        <h2>Boas práticas em cada camada</h2>
+        <p>Todos os dados utilizados são fictícios e voltados para fins educacionais.</p>
+      </div>
+
+      <div class="sec-grid reveal">
+        <div class="sec-item"><span class="ic">🛡️</span> Proteção de rotas</div>
+        <div class="sec-item"><span class="ic">🔐</span> Criptografia de senhas</div>
+        <div class="sec-item"><span class="ic">👥</span> Controle de acesso</div>
+        <div class="sec-item"><span class="ic">📋</span> Logs de auditoria</div>
+        <div class="sec-item"><span class="ic">🌐</span> Separação de ambientes</div>
+        <div class="sec-item"><span class="ic">🔒</span> Dados fictícios</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// roadmap</span>
+        <h2>Evolução planejada</h2>
+        <p>Do planejamento inicial à inteligência artificial aplicada.</p>
+      </div>
+
+      <div class="roadmap reveal">
+        <div class="rm-card">
+          <h3>Versão 1.0 <span class="ver">atual</span></h3>
+          <ul class="rm-list">
+            <li><span class="rm-check done">✓</span> Planejamento do sistema</li>
+            <li><span class="rm-check done">✓</span> Definição da arquitetura</li>
+            <li><span class="rm-check"></span> Estrutura MERN inicial</li>
+            <li><span class="rm-check"></span> Sistema de autenticação</li>
+            <li><span class="rm-check"></span> Cadastro de usuários</li>
+            <li><span class="rm-check"></span> Cadastro de ocorrências</li>
+          </ul>
+        </div>
+
+        <div class="rm-card">
+          <h3>Versão 2.0</h3>
+          <ul class="rm-list">
+            <li><span class="rm-check"></span> Dashboard analítico</li>
+            <li><span class="rm-check"></span> Mapas interativos</li>
+            <li><span class="rm-check"></span> Sistema de inteligência</li>
+            <li><span class="rm-check"></span> Relatórios avançados</li>
+          </ul>
+        </div>
+
+        <div class="rm-card">
+          <h3>Versão 3.0</h3>
+          <ul class="rm-list">
+            <li><span class="rm-check"></span> IA aplicada</li>
+            <li><span class="rm-check"></span> Aplicativo mobile</li>
+            <li><span class="rm-check"></span> Integrações externas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="cta reveal">
+        <span class="sec-tag">// contribua</span>
+        <h2>Tecnologia, dados e inteligência<br /><span class="grad-text">trabalhando juntos</span></h2>
+        <p>Projeto desenvolvido para estudo e demonstração de Full Stack, Engenharia de Software, Segurança da Informação e IA.</p>
+        <div class="cta-actions">
+          <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-primary btn-lg">⭐ Acessar o repositório</a>
+          <a href="#sobre" class="btn btn-ghost btn-lg">📖 Ler documentação</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container foot-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">🚔</span>
+        Sentinel<span>Ops</span>
+      </a>
+      <p>Projeto educacional · Todos os dados são fictícios</p>
+      <span class="foot-tag">// MERN Stack</span>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+    });
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('open'));
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Stagger cards
+    document.querySelectorAll('.grid .card').forEach((card, i) => {
+      card.style.transitionDelay = `${(i % 3) * 80}ms`;
+    });
+  </script>
+</body>
+</html>
