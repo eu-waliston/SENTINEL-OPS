@@ -1,4 +1,13 @@
+/* =========================================================
+   IMPORTS
+   ========================================================= */
+
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+
+/* =========================================================
+   VARIÁVEIS / CONFIGURAÇÕES GLOBAIS
+   ========================================================= */
 
 :root {
   font-family: "Inter", sans-serif;
@@ -8,15 +17,33 @@
   text-rendering: optimizeLegibility;
 }
 
+
+/* =========================================================
+   RESET GLOBAL
+   ========================================================= */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+
+/* =========================================================
+   BODY / BACKGROUND GLOBAL
+   ========================================================= */
+
 body {
   min-width: 320px;
   min-height: 100vh;
+
   background:
     radial-gradient(
       circle at top right,
@@ -31,12 +58,10 @@ body {
     #070b12;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
+
+/* =========================================================
+   LAYOUT PRINCIPAL
+   ========================================================= */
 
 main {
   min-height: 100vh;
@@ -47,14 +72,21 @@ main {
   padding: 40px 20px;
 }
 
+
+/* =========================================================
+   TÍTULOS E TEXTOS PRINCIPAIS
+   ========================================================= */
+
 main > h1 {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 800;
   letter-spacing: -0.05em;
+
   background: linear-gradient(135deg, #ffffff, #60a5fa);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
   margin-bottom: 12px;
 }
 
@@ -66,13 +98,21 @@ main > p {
   margin-bottom: 35px;
 }
 
+
+/* =========================================================
+   SEÇÕES / CARDS GERAIS
+   ========================================================= */
+
 section {
   width: min(100%, 500px);
   padding: 28px;
+
   border: 1px solid rgba(148, 163, 184, 0.12);
   border-radius: 18px;
+
   background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(14px);
+
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.03);
@@ -88,36 +128,53 @@ section p {
   margin-top: 8px;
 }
 
-
 section::before {
   content: "";
   display: block;
+
   width: 45px;
   height: 4px;
+
   border-radius: 999px;
   background: #2563eb;
+
   margin-bottom: 20px;
 }
 
 
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
 .login-page {
   min-height: 100vh;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   padding: 24px;
 }
 
 .login-card {
   width: 100%;
   max-width: 420px;
+
   padding: 40px;
+
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
+
   background: rgba(20, 20, 25, 0.8);
   backdrop-filter: blur(16px);
+
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
+
+
+/* =========================================================
+   LOGIN - CABEÇALHO
+   ========================================================= */
 
 .login-header {
   text-align: center;
@@ -140,6 +197,11 @@ section::before {
   opacity: 0.6;
 }
 
+
+/* =========================================================
+   LOGIN - FORMULÁRIO
+   ========================================================= */
+
 .form-group {
   margin-bottom: 18px;
 }
@@ -153,11 +215,15 @@ section::before {
 .form-group input {
   width: 100%;
   box-sizing: border-box;
+
   padding: 13px 14px;
+
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+
   background: rgba(255, 255, 255, 0.05);
   color: white;
+
   outline: none;
 }
 
@@ -165,65 +231,115 @@ section::before {
   border-color: rgba(255, 255, 255, 0.3);
 }
 
+
+/* =========================================================
+   LOGIN - BOTÃO
+   ========================================================= */
+
 .login-card button {
   width: 100%;
+
   padding: 14px;
+
   border: none;
   border-radius: 10px;
+
   cursor: pointer;
   font-weight: 700;
+
   margin-top: 8px;
 }
+
+
+/* =========================================================
+   LOGIN - ERRO
+   ========================================================= */
 
 .login-error {
   padding: 12px;
   margin-bottom: 16px;
+
   border-radius: 8px;
+
   background: rgba(180, 30, 30, 0.2);
   border: 1px solid rgba(255, 80, 80, 0.2);
 }
 
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
 .loading-screen {
   min-height: 100vh;
+
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
 }
+
+.loading-box {
+  padding: 40px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
 
 .dashboard-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 20px;
   margin-bottom: 30px;
 }
 
 .dashboard-header button {
   padding: 10px 20px;
+
   border: none;
   border-radius: 8px;
+
   cursor: pointer;
 }
 
 .dashboard-card {
   padding: 24px;
+
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
+
   background: rgba(255, 255, 255, 0.04);
 }
+
+
+/* =========================================================
+   PÁGINA DE USUÁRIOS
+   ========================================================= */
 
 .users-page {
   margin-top: 30px;
 
-   width: min(100%, 950px);
+  width: min(100%, 950px);
   padding: 28px;
 }
+
+
+/* =========================================================
+   CABEÇALHO DAS PÁGINAS
+   ========================================================= */
 
 .page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 20px;
   margin-bottom: 20px;
 }
@@ -239,54 +355,24 @@ section::before {
 
 .page-header button {
   padding: 12px 18px;
+
   border: none;
   border-radius: 8px;
+
   cursor: pointer;
   font-weight: 700;
 }
 
-.users-table-container {
-  overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-}
 
-.users-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.users-table th,
-.users-table td {
-  padding: 16px;
-  text-align: left;
-  border-bottom: 1px solid
-    rgba(255, 255, 255, 0.06);
-}
-
-.users-table th {
-  font-size: 13px;
-  text-transform: uppercase;
-  opacity: 0.6;
-}
-
-.users-table tr:last-child td {
-  border-bottom: none;
-}
-
-.role-badge {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 12px;
-  font-weight: 700;
-}
+/* =========================================================
+   FILTROS DE USUÁRIOS / VEÍCULOS
+   ========================================================= */
 
 .users-filters {
   display: grid;
+
   grid-template-columns: 2fr 1fr 1fr;
+
   gap: 12px;
   margin-bottom: 20px;
 }
@@ -297,11 +383,15 @@ section::before {
 .modal select {
   width: 100%;
   box-sizing: border-box;
+
   padding: 12px 14px;
+
   border-radius: 9px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+
   background: rgba(255, 255, 255, 0.05);
   color: white;
+
   outline: none;
 }
 
@@ -317,22 +407,60 @@ section::before {
   background: #18181c;
 }
 
-.user-actions {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+
+/* =========================================================
+   TABELA DE USUÁRIOS
+   ========================================================= */
+
+.users-table-container {
+  overflow-x: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.03);
 }
 
-.user-actions button {
-  padding: 7px 10px;
-  border: none;
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  padding: 16px;
+  text-align: left;
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.06);
+}
+
+.users-table th {
+  font-size: 13px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =========================================================
+   BADGES / STATUS
+   ========================================================= */
+
+.role-badge {
+  display: inline-block;
+
+  padding: 5px 9px;
+
   border-radius: 6px;
-  cursor: pointer;
-  font-size: 12px;
-}
 
-.danger-button {
-  background: rgba(180, 30, 30, 0.25) !important;
+  background: rgba(255, 255, 255, 0.08);
+
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .status-active,
@@ -349,37 +477,80 @@ section::before {
   opacity: 0.45;
 }
 
-.loading-box {
-  padding: 40px;
-  text-align: center;
-  opacity: 0.6;
+
+/* =========================================================
+   AÇÕES DOS USUÁRIOS
+   ========================================================= */
+
+.user-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }
+
+.user-actions button {
+  padding: 7px 10px;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.danger-button {
+  background: rgba(180, 30, 30, 0.25) !important;
+}
+
+
+/* =========================================================
+   MODAL - OVERLAY
+   ========================================================= */
 
 .modal-overlay {
   position: fixed;
   inset: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   padding: 20px;
+
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(8px);
+
   z-index: 1000;
 }
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
 
 .modal {
   width: 100%;
   max-width: 500px;
+
   padding: 28px;
+
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+
   background: #151518;
+
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
+
+
+/* =========================================================
+   MODAL - CABEÇALHO
+   ========================================================= */
 
 .modal-header {
   display: flex;
   justify-content: space-between;
+
   gap: 20px;
   margin-bottom: 25px;
 }
@@ -393,30 +564,72 @@ section::before {
   opacity: 0.6;
 }
 
+
+/* =========================================================
+   MODAL - BOTÃO FECHAR
+   ========================================================= */
+
 .modal-close {
   width: 34px;
   height: 34px;
+
   border: none;
   border-radius: 8px;
+
   background: rgba(255, 255, 255, 0.06);
   color: white;
+
   font-size: 24px;
   cursor: pointer;
 }
 
+
+/* =========================================================
+   MODAL - AÇÕES
+   ========================================================= */
+
 .modal-actions {
   display: flex;
   justify-content: flex-end;
+
   gap: 10px;
   margin-top: 25px;
 }
 
 .modal-actions button {
   padding: 11px 18px;
+
   border: none;
   border-radius: 8px;
+
   cursor: pointer;
 }
+
+
+/* =========================================================
+   PÁGINA DE VEÍCULOS
+   ========================================================= */
+
+.vehicles-page {
+  margin-top: 40px;
+  width: min(100%, 950px);
+  padding: 28px;
+  padding-bottom: 40px;
+}
+
+
+/* =========================================================
+   FILTROS - VEÍCULOS
+   ========================================================= */
+
+.vehicles-page .users-filters {
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
 
 @media (max-width: 800px) {
   .users-filters {
@@ -426,5 +639,8 @@ section::before {
   .users-table {
     min-width: 800px;
   }
-}
 
+  .vehicles-page .users-filters {
+    grid-template-columns: 1fr;
+  }
+}

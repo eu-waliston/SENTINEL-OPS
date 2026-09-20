@@ -5,6 +5,8 @@ import helmet from "helmet";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
+import vehicleRoutes from "./routes/vehicle.routes.js";
+
 
 import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
@@ -68,6 +70,7 @@ app.use("/api/health", healthRoutes);
 
 app.use("/api/users", userRoutes);
 
+app.use("/api/vehicles", vehicleRoutes);
 
 // ============================================================
 // MIDDLEWARES DE TRATAMENTO DE ERROS

@@ -1,6 +1,7 @@
 import { useAuth } from "./contexts/AuthContext";
 import Login from "./pages/Login";
 import Users from "./pages/Users";
+import Vehicles from "./pages/Vehicles";
 
 function App() {
   const {
@@ -39,6 +40,7 @@ function App() {
       </header>
 
       <Users />
+      <Vehicles />
     </main>
   );
 }

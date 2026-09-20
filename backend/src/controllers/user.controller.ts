@@ -1,150 +1,124 @@
-
 import { Request, Response } from "express";
 
+import { ParamsDictionary } from "express-serve-static-core";
+
 import {
-    createUser,
-    deleteUser,
-    getUserById,
-    getUsers,
-    getUsersByRole,
-    updateUser,
-    updateUserStatus
+  createUser,
+  deleteUser,
+  getUserById,
+  getUsers,
+  getUsersByRole,
+  updateUser,
+  updateUserStatus,
 } from "../services/user.service.js";
-
 import {
-    // 2xx
-    ok,
-    created,
-    noContent,
+  // 2xx
+  ok,
+  created,
+  noContent,
 
-    // 4xx
-    badRequest,
-    unauthorized,
-    forbidden,
-    notFound,
-    methodNotAllowed,
-    conflict,
-    unprocessableEntity,
-    tooManyRequests,
+  // 4xx
+  badRequest,
+  unauthorized,
+  forbidden,
+  notFound,
+  methodNotAllowed,
+  conflict,
+  unprocessableEntity,
+  tooManyRequests,
 
-    // 5xx
-    serverError,
-    notImplemented,
-    badGateway,
-    serviceUnavailable,
-    gatewayTimeout
+  // 5xx
+  serverError,
+  notImplemented,
+  badGateway,
+  serviceUnavailable,
+  gatewayTimeout,
 } from "../utils/http.response.js";
 
-interface UserParams {
-    id: string;
+import { UserRole } from "../models/user.model.js";
+
+interface UserParams extends ParamsDictionary {
+  id: string;
 }
 
-export async function listUsers(
-  req: Request,
-  res: Response
-): Promise<void> {
-  const {
-    search,
-    role,
-    active
-  } = req.query;
+interface UserRoleParams extends ParamsDictionary {
+  role: UserRole;
+}
+
+export async function listUsers(req: Request, res: Response): Promise<void> {
+  const { search, role, active } = req.query;
 
   const users = await getUsers({
-    search:
-      typeof search === "string"
-        ? search
-        : undefined,
+    search: typeof search === "string" ? search : undefined,
 
-    role:
-      typeof role === "string"
-        ? role as any
-        : undefined,
+    role: typeof role === "string" ? (role as any) : undefined,
 
-    active:
-      active === "true"
-        ? true
-        : active === "false"
-          ? false
-          : undefined
+    active: active === "true" ? true : active === "false" ? false : undefined,
   });
 
   res.status(200).json({
     success: true,
-    data: users
+    data: users,
   });
 }
 
 export async function getUser(
-    req: Request<UserParams>,
-    res: Response
+  req: Request<UserParams>,
+  res: Response,
 ): Promise<void> {
-    const user = await getUserById(
-        req.params.id
-    );
+  const user = await getUserById(req.params.id);
 
-    ok(res, user)
+  ok(res, user);
 }
 
-export async function create(
-    req: Request,
-    res: Response
-): Promise<void> {
-    const user = await createUser(req.body);
+export async function create(req: Request, res: Response): Promise<void> {
+  const user = await createUser(req.body);
 
-    created(res, user)
+  created(res, user);
 }
 
 export async function update(
-    req: Request<UserParams>,
-    res: Response
+  req: Request<UserParams>,
+  res: Response,
 ): Promise<void> {
-    const user = await updateUser(
-        req.params.id,
-        req.body
-    );
+  const user = await updateUser(req.params.id, req.body);
 
-    ok(res, user)
+  ok(res, user);
 }
 
 export async function updateStatus(
-    req: Request<UserParams>,
-    res: Response
+  req: Request<UserParams>,
+  res: Response,
 ): Promise<void> {
-    const { active } = req.body;
+  const { active } = req.body;
 
-    if (typeof active !== "boolean") {
-        badRequest(res)
+  if (typeof active !== "boolean") {
+    badRequest(res);
 
-        return;
-    }
+    return;
+  }
 
-    const user = await updateUserStatus(
-        req.params.id,
-        active
-    );
+  const user = await updateUserStatus(req.params.id, active);
 
-    ok(res, user)
+  ok(res, user);
 }
 
 export async function remove(
-    req: Request<UserParams>,
-    res: Response
+  req: Request<UserParams>,
+  res: Response,
 ): Promise<void> {
-    const user = await deleteUser(
-        req.params.id,
-        req.user?.userId
-    );
+  const user = await deleteUser(req.params.id, req.user?.userId);
 
-    ok(res,user)
+  ok(res, user);
 }
 
 export async function listByRole(
-    req: Request,
-    res: Response
+  req: Request<UserRoleParams>,
+  res: Response,
 ): Promise<void> {
-    const users = await getUsersByRole(
-        req.params.role as any
-    );
+  const users = await getUsersByRole(req.params.role);
 
-    ok(res,users)
+  ok(res, users);
 }
+
+
