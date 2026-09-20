@@ -1,0 +1,26 @@
+export type VehicleStatus =
+  "REGULAR" | "PENDENTE" | "RESTRITO" | "LOCALIZADO" | "INATIVO";
+
+export type VehicleCategory =
+  "PARTICULAR" | "OFICIAL" | "COMERCIAL" | "SERVICO";
+
+export type VehicleType =
+  "CARRO" | "MOTO" | "CAMINHAO" | "ONIBUS" | "UTILITARIO" | "OUTRO";
+
+export interface Vehicle {
+  _id: number;
+  plate: string;
+  renavam: string;
+  brand: string;
+  vehicleModel: string;
+  year: number;
+  color: string;
+  category: VehicleCategory;
+  type: VehicleType;
+  status: VehicleStatus;
+  ownerName: string;
+  ownerDocument?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
