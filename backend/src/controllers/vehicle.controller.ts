@@ -71,25 +71,25 @@ export async function create(req: Request, res: Response): Promise<void> {
 }
 
 export async function update(req: Request<VehicleParams>, res: Response): Promise<void> {
-  const vehicle = await updateVehicle(req.params.id, req.body);
-  ok(res, vehicle);
+  const vehicle = await updateVehicle(req.params.id, req.body)
+    ok(res, vehicle)
 }
 
 export async function updateStatus(req: Request<VehicleParams>, res: Response): Promise<void> {
-  const { status } = req.body;
+  const {status} = req.body;
 
-  if (!status) {
-    badRequest(res, "status is required");
+  if(!status) {
+    badRequest(res)
     return;
   }
-  
-  const vehicle = await updateVehicleStatus(req.params.id, status);
-  ok(res, vehicle);
+
+  const vehicle = await updateVehicleStatus(req.params.id, status)
+
+  ok(res, vehicle)
 }
 
-export async function remove(req: Request<VehicleParams>, res: Response): Promise<void> {
-  const vehicle = await deleteVehicle(req.params.id);
-  ok(res, vehicle);
+export async function remove(req: request<VehicleParams>,res: Response): Promise<void> {
+  const result = await deleteVehicle(req.params.id)
+
+  ok(res, result)
 }
-
-

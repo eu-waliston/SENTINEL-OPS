@@ -36,7 +36,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
     }
 };
 exports.__esModule = true;
-exports.update = exports.create = exports.getByPlate = exports.getVehicle = exports.listVehicles = void 0;
+exports.remove = exports.updateStatus = exports.update = exports.create = exports.getByPlate = exports.getVehicle = exports.listVehicles = void 0;
 var http_response_js_1 = require("../utils/http.response.js");
 var vehicle_service_js_1 = require("../services/vehicle.service.js");
 function listVehicles(req, res) {
@@ -111,12 +111,49 @@ function update(req, res) {
         var vehicle;
         return __generator(this, function (_a) {
             switch (_a.label) {
-                case 0: return [4 /*yield*/, updateVe];
+                case 0: return [4 /*yield*/, vehicle_service_js_1.updateVehicle(req.params.id, req.body)];
                 case 1:
                     vehicle = _a.sent();
+                    http_response_js_1.ok(res, vehicle);
                     return [2 /*return*/];
             }
         });
     });
 }
 exports.update = update;
+function updateStatus(req, res) {
+    return __awaiter(this, void 0, Promise, function () {
+        var status, vehicle;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    status = req.body.status;
+                    if (!status) {
+                        http_response_js_1.badRequest(res);
+                        return [2 /*return*/];
+                    }
+                    return [4 /*yield*/, vehicle_service_js_1.updateVehicleStatus(req.params.id, status)];
+                case 1:
+                    vehicle = _a.sent();
+                    http_response_js_1.ok(res, vehicle);
+                    return [2 /*return*/];
+            }
+        });
+    });
+}
+exports.updateStatus = updateStatus;
+function remove(req, res) {
+    return __awaiter(this, void 0, Promise, function () {
+        var result;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0: return [4 /*yield*/, vehicle_service_js_1.deleteVehicle(req.params.id)];
+                case 1:
+                    result = _a.sent();
+                    http_response_js_1.ok(res, result);
+                    return [2 /*return*/];
+            }
+        });
+    });
+}
+exports.remove = remove;
