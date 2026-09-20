@@ -88,7 +88,7 @@ export async function updateStatus(req: Request<VehicleParams>, res: Response): 
   ok(res, vehicle)
 }
 
-export async function remove(req: request<VehicleParams>,res: Response): Promise<void> {
+export async function remove(req: Request<VehicleParams>,res: Response): Promise<void> {
   const result = await deleteVehicle(req.params.id)
 
   ok(res, result)

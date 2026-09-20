@@ -1,4 +1,4 @@
-import { Vehicle, IVehicle } from "../models/vehicle.model.js";
+import { Vehicle, IVehicle, VehicleStatus } from "../models/vehicle.model.js";
 
 import {
   CreateVehicleData,
@@ -236,20 +236,16 @@ export async function updateVehicle(
 
 export async function updateVehicleStatus(
   vehicleId: string,
-  status: IVehicle["status"]
+  status: VehicleStatus
 ) {
   const vehicle =
-    await Vehicle.findById(vehicleId);
+    await Vehicle.findByIdAndUpdate(vehicleId, {status}, {new: true, runValidator: true});
 
   if (!vehicle) {
     throw new Error(
       "Veículo não encontrado."
     );
   }
-
-  vehicle.status = status;
-
-  await vehicle.save();
 
   return vehicle;
 }
