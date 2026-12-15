@@ -48,7 +48,7 @@ export default function Modal({
         }
       }}
     >
-      <section
+      <div
         className={`modal-card modal-card--${size}`}
         role="dialog"
         aria-modal="true"
@@ -72,7 +72,7 @@ export default function Modal({
         </header>
 
         {children}
-      </section>
+      </div>
     </div>,
     document.body,
   );
