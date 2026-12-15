@@ -1,7 +1,7 @@
 import {
-  FormEvent,
+  type FormEvent,
   useEffect,
-  useState
+  useState,
 } from "react";
 
 import type {
@@ -9,22 +9,22 @@ import type {
   VehicleCategory,
   VehicleStatus,
   VehicleType,
-  CreateVehicleData
+  CreateVehicleData,
 } from "../types/vehicle";
+
+import Modal from "./Modal";
 
 interface VehicleModalProps {
   vehicle?: Vehicle | null;
   onClose: () => void;
-  onSave: (
-    data: CreateVehicleData
-  ) => Promise<void>;
+  onSave: (data: CreateVehicleData) => Promise<void>;
 }
 
 const categories: VehicleCategory[] = [
   "PARTICULAR",
   "OFICIAL",
   "COMERCIAL",
-  "SERVICO"
+  "SERVICO",
 ];
 
 const types: VehicleType[] = [
@@ -33,7 +33,7 @@ const types: VehicleType[] = [
   "CAMINHAO",
   "ONIBUS",
   "UTILITARIO",
-  "OUTRO"
+  "OUTRO",
 ];
 
 const statuses: VehicleStatus[] = [
@@ -41,42 +41,36 @@ const statuses: VehicleStatus[] = [
   "PENDENTE",
   "RESTRITO",
   "LOCALIZADO",
-  "INATIVO"
+  "INATIVO",
 ];
 
 export default function VehicleModal({
   vehicle,
   onClose,
-  onSave
+  onSave,
 }: VehicleModalProps) {
   const editing = Boolean(vehicle);
 
-  const [form, setForm] =
-    useState<CreateVehicleData>({
-      plate: "",
-      renavam: "",
-      brand: "",
-      vehicleModel: "",
-      year: new Date().getFullYear(),
-      color: "",
-      category: "PARTICULAR",
-      type: "CARRO",
-      status: "REGULAR",
-      ownerName: "",
-      ownerDocumentNumber: "",
-      notes: ""
-    });
+  const [form, setForm] = useState<CreateVehicleData>({
+    plate: "",
+    renavam: "",
+    brand: "",
+    vehicleModel: "",
+    year: new Date().getFullYear(),
+    color: "",
+    category: "PARTICULAR",
+    type: "CARRO",
+    status: "REGULAR",
+    ownerName: "",
+    ownerDocumentNumber: "",
+    notes: "",
+  });
 
-  const [saving, setSaving] =
-    useState(false);
-
-  const [error, setError] =
-    useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!vehicle) {
-      return;
-    }
+    if (!vehicle) return;
 
     setForm({
       plate: vehicle.plate,
@@ -89,27 +83,23 @@ export default function VehicleModal({
       type: vehicle.type,
       status: vehicle.status,
       ownerName: vehicle.ownerName,
-      ownerDocumentNumber:
-        vehicle.ownerDocumentNumber ?? "",
-      notes: vehicle.notes ?? ""
+      ownerDocumentNumber: vehicle.ownerDocumentNumber ?? "",
+      notes: vehicle.notes ?? "",
     });
   }, [vehicle]);
 
   function handleChange(
     field: keyof CreateVehicleData,
-    value: string | number
+    value: string | number,
   ) {
     setForm((current) => ({
       ...current,
-      [field]: value
+      [field]: value,
     }));
   }
 
-  async function handleSubmit(
-    event: FormEvent
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     setError("");
 
     if (
@@ -120,21 +110,12 @@ export default function VehicleModal({
       !form.color.trim() ||
       !form.ownerName.trim()
     ) {
-      setError(
-        "Preencha todos os campos obrigatórios."
-      );
-
+      setError("Preencha todos os campos obrigatórios.");
       return;
     }
 
-    if (
-      form.year < 1900 ||
-      form.year > 2100
-    ) {
-      setError(
-        "Informe um ano válido."
-      );
-
+    if (form.year < 1900 || form.year > 2100) {
+      setError("Informe um ano válido.");
       return;
     }
 
@@ -143,318 +124,198 @@ export default function VehicleModal({
 
       await onSave({
         ...form,
-        plate:
-          form.plate
-            .trim()
-            .toUpperCase(),
-        renavam:
-          form.renavam.trim(),
-        brand:
-          form.brand.trim(),
-        vehicleModel:
-          form.vehicleModel.trim(),
-        color:
-          form.color.trim(),
-        ownerName:
-          form.ownerName.trim(),
-        ownerDocumentNumber:
-          form.ownerDocumentNumber?.trim(),
-        notes:
-          form.notes?.trim()
+        plate: form.plate.trim().toUpperCase(),
+        renavam: form.renavam.trim(),
+        brand: form.brand.trim(),
+        vehicleModel: form.vehicleModel.trim(),
+        color: form.color.trim(),
+        ownerName: form.ownerName.trim(),
+        ownerDocumentNumber: form.ownerDocumentNumber?.trim(),
+        notes: form.notes?.trim(),
       });
 
       onClose();
-    } catch (error) {
-      console.error(error);
-
-      setError(
-        "Não foi possível salvar o veículo."
-      );
+    } catch (submitError) {
+      console.error("Erro ao salvar veículo:", submitError);
+      setError("Não foi possível salvar o veículo. Verifique os dados e tente novamente.");
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <div
-      className="modal-overlay"
-      onMouseDown={(event) => {
-        if (
-          event.target ===
-          event.currentTarget
-        ) {
-          onClose();
-        }
-      }}
+    <Modal
+      title={editing ? "Editar veículo" : "Cadastrar veículo"}
+      description="Dados exclusivamente fictícios para o sistema."
+      onClose={onClose}
+      size="lg"
     >
-      <div className="modal-card vehicle-modal">
-        <div className="modal-header">
-          <div>
-            <h3>
-              {editing
-                ? "Editar veículo"
-                : "Cadastrar veículo"}
-            </h3>
-
-            <p>
-              Dados exclusivamente
-              fictícios para o sistema.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            className="modal-close"
-            onClick={onClose}
-          >
-            ×
-          </button>
-        </div>
-
+      <form className="modal-form" onSubmit={handleSubmit}>
         {error && (
-          <div className="login-error">
+          <div className="login-error" role="alert">
             {error}
           </div>
         )}
 
-        <form
-          onSubmit={handleSubmit}
-          className="vehicle-form"
-        >
-          <div className="form-grid">
-            <label>
-              Placa *
-              <input
-                value={form.plate}
-                onChange={(event) =>
-                  handleChange(
-                    "plate",
-                    event.target.value
-                  )
-                }
-                placeholder="ABC1D23"
-                maxLength={8}
-              />
-            </label>
+        <div className="form-grid">
+          <label>
+            Placa *
+            <input
+              value={form.plate}
+              onChange={(event) => handleChange("plate", event.target.value)}
+              placeholder="ABC1D23"
+              maxLength={8}
+              required
+            />
+          </label>
 
-            <label>
-              RENAVAM *
-              <input
-                value={form.renavam}
-                onChange={(event) =>
-                  handleChange(
-                    "renavam",
-                    event.target.value
-                  )
-                }
-                placeholder="12345678901"
-              />
-            </label>
+          <label>
+            RENAVAM *
+            <input
+              value={form.renavam}
+              onChange={(event) => handleChange("renavam", event.target.value)}
+              placeholder="12345678901"
+              required
+            />
+          </label>
 
-            <label>
-              Marca *
-              <input
-                value={form.brand}
-                onChange={(event) =>
-                  handleChange(
-                    "brand",
-                    event.target.value
-                  )
-                }
-                placeholder="Toyota"
-              />
-            </label>
+          <label>
+            Marca *
+            <input
+              value={form.brand}
+              onChange={(event) => handleChange("brand", event.target.value)}
+              placeholder="Toyota"
+              required
+            />
+          </label>
 
-            <label>
-              Modelo *
-              <input
-                value={form.vehicleModel}
-                onChange={(event) =>
-                  handleChange(
-                    "vehicleModel",
-                    event.target.value
-                  )
-                }
-                placeholder="Corolla"
-              />
-            </label>
+          <label>
+            Modelo *
+            <input
+              value={form.vehicleModel}
+              onChange={(event) => handleChange("vehicleModel", event.target.value)}
+              placeholder="Corolla"
+              required
+            />
+          </label>
 
-            <label>
-              Ano *
-              <input
-                type="number"
-                value={form.year}
-                onChange={(event) =>
-                  handleChange(
-                    "year",
-                    Number(
-                      event.target.value
-                    )
-                  )
-                }
-                min={1900}
-                max={2100}
-              />
-            </label>
+          <label>
+            Ano *
+            <input
+              type="number"
+              value={form.year}
+              onChange={(event) => handleChange("year", Number(event.target.value))}
+              min={1900}
+              max={2100}
+              required
+            />
+          </label>
 
-            <label>
-              Cor *
-              <input
-                value={form.color}
-                onChange={(event) =>
-                  handleChange(
-                    "color",
-                    event.target.value
-                  )
-                }
-                placeholder="Prata"
-              />
-            </label>
+          <label>
+            Cor *
+            <input
+              value={form.color}
+              onChange={(event) => handleChange("color", event.target.value)}
+              placeholder="Prata"
+              required
+            />
+          </label>
 
-            <label>
-              Categoria *
-              <select
-                value={form.category}
-                onChange={(event) =>
-                  handleChange(
-                    "category",
-                    event.target
-                      .value as VehicleCategory
-                  )
-                }
-              >
-                {categories.map(
-                  (category) => (
-                    <option
-                      key={category}
-                      value={category}
-                    >
-                      {category}
-                    </option>
-                  )
-                )}
-              </select>
-            </label>
-
-            <label>
-              Tipo *
-              <select
-                value={form.type}
-                onChange={(event) =>
-                  handleChange(
-                    "type",
-                    event.target
-                      .value as VehicleType
-                  )
-                }
-              >
-                {types.map((type) => (
-                  <option
-                    key={type}
-                    value={type}
-                  >
-                    {type}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              Situação
-              <select
-                value={form.status}
-                onChange={(event) =>
-                  handleChange(
-                    "status",
-                    event.target
-                      .value as VehicleStatus
-                  )
-                }
-              >
-                {statuses.map(
-                  (status) => (
-                    <option
-                      key={status}
-                      value={status}
-                    >
-                      {status}
-                    </option>
-                  )
-                )}
-              </select>
-            </label>
-
-            <label>
-              Proprietário *
-              <input
-                value={form.ownerName}
-                onChange={(event) =>
-                  handleChange(
-                    "ownerName",
-                    event.target.value
-                  )
-                }
-                placeholder="Nome fictício"
-              />
-            </label>
-
-            <label>
-              Documento
-              <input
-                value={
-                  form.ownerDocumentNumber
-                }
-                onChange={(event) =>
-                  handleChange(
-                    "ownerDocumentNumber",
-                    event.target.value
-                  )
-                }
-                placeholder="00000000000"
-              />
-            </label>
-
-            <label className="full-width">
-              Observações
-              <textarea
-                value={
-                  form.notes
-                }
-                onChange={(event) =>
-                  handleChange(
-                    "notes",
-                    event.target.value
-                  )
-                }
-                placeholder="Observações do veículo..."
-                maxLength={500}
-                rows={4}
-              />
-            </label>
-          </div>
-
-          <div className="modal-actions">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={saving}
+          <label>
+            Categoria *
+            <select
+              value={form.category}
+              onChange={(event) =>
+                handleChange("category", event.target.value as VehicleCategory)
+              }
             >
-              Cancelar
-            </button>
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </label>
 
-            <button
-              type="submit"
-              disabled={saving}
+          <label>
+            Tipo *
+            <select
+              value={form.type}
+              onChange={(event) =>
+                handleChange("type", event.target.value as VehicleType)
+              }
             >
-              {saving
-                ? "Salvando..."
-                : editing
-                  ? "Salvar alterações"
-                  : "Cadastrar veículo"}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+              {types.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Situação
+            <select
+              value={form.status}
+              onChange={(event) =>
+                handleChange("status", event.target.value as VehicleStatus)
+              }
+            >
+              {statuses.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Proprietário *
+            <input
+              value={form.ownerName}
+              onChange={(event) => handleChange("ownerName", event.target.value)}
+              placeholder="Nome fictício"
+              required
+            />
+          </label>
+
+          <label>
+            Documento
+            <input
+              value={form.ownerDocumentNumber}
+              onChange={(event) =>
+                handleChange("ownerDocumentNumber", event.target.value)
+              }
+              placeholder="00000000000"
+            />
+          </label>
+
+          <label className="full-width">
+            Observações
+            <textarea
+              value={form.notes}
+              onChange={(event) => handleChange("notes", event.target.value)}
+              placeholder="Observações do veículo..."
+              maxLength={500}
+              rows={4}
+            />
+          </label>
+        </div>
+
+        <div className="modal-actions">
+          <button type="button" onClick={onClose} disabled={saving}>
+            Cancelar
+          </button>
+
+          <button type="submit" disabled={saving}>
+            {saving
+              ? "Salvando..."
+              : editing
+                ? "Salvar alterações"
+                : "Cadastrar veículo"}
+          </button>
+        </div>
+      </form>
+    </Modal>
   );
 }
