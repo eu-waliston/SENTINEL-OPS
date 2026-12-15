@@ -1,0 +1,76 @@
+import mongoose from "mongoose";
+import { Occurrence } from "../models/occurrence.model.js";
+export async function getOccurrences(filters = {}) {
+    const query = {};
+    if (filters.search) {
+        const regex = new RegExp(filters.search, "i");
+        query.$or = [
+            { title: regex },
+            { description: regex },
+            { location: regex }
+        ];
+    }
+    if (filters.type) {
+        query.type = filters.type;
+    }
+    if (filters.status) {
+        query.status = filters.status;
+    }
+    if (filters.priority) {
+        query.priority = filters.priority;
+    }
+    if (filters.vehicle) {
+        if (mongoose.isValidObjectId(filters.vehicle)) {
+            query.vehicle =
+                filters.vehicle;
+        }
+    }
+    if (filters.startDate ||
+        filters.endDate) {
+        const dateQuery = {};
+        if (filters.startDate) {
+            dateQuery.$gte =
+                new Date(filters.startDate);
+        }
+        if (filters.endDate) {
+            const endDate = new Date(filters.endDate);
+            endDate.setHours(23, 59, 59, 999);
+            dateQuery.$lte = endDate;
+        }
+        query.dateTime = dateQuery;
+    }
+    return Occurrence.find(query)
+        .populate("vehicle", "plate brand model")
+        .populate("createdBy", "name email role")
+        .sort({
+        dateTime: -1
+    });
+}
+export async function getOccurrenceById(occurrenceId) {
+    return Occurrence.findById(occurrenceId)
+        .populate("vehicle", "plate brand model")
+        .populate("createdBy", "name email role");
+}
+export async function createOccurrence(data, userId) {
+    return Occurrence.create({
+        ...data,
+        createdBy: userId
+    });
+}
+export async function updateOccurrence(occurrenceId, data) {
+    return Occurrence.findByIdAndUpdate(occurrenceId, data, {
+        new: true,
+        runValidators: true
+    })
+        .populate("vehicle", "plate brand model")
+        .populate("createdBy", "name email role");
+}
+export async function updateOccurrenceStatus(occurrenceId, status) {
+    return Occurrence.findByIdAndUpdate(occurrenceId, { status }, {
+        new: true,
+        runValidators: true
+    });
+}
+export async function deleteOccurrence(occurrenceId) {
+    return Occurrence.findByIdAndDelete(occurrenceId);
+}

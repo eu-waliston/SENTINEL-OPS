@@ -8,6 +8,7 @@ export type VehicleType =
   "CARRO" | "MOTO" | "CAMINHAO" | "ONIBUS" | "UTILITARIO" | "OUTRO";
 
 export interface Vehicle {
+  [x: string]: ReactNode;
   _id: number;
   plate: string;
 

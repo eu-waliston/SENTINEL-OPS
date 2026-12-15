@@ -1,3 +1,4 @@
+
 /* =========================================================
    IMPORTS
    ========================================================= */
@@ -6,15 +7,42 @@
 
 
 /* =========================================================
-   VARIÁVEIS / CONFIGURAÇÕES GLOBAIS
+   VARIÁVEIS GLOBAIS
    ========================================================= */
 
 :root {
   font-family: "Inter", sans-serif;
-  color: #e5e7eb;
+  color: #e2e8f0;
   background: #070b12;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  --bg-primary: #070b12;
+  --bg-secondary: #101827;
+  --bg-elevated: #1e293b;
+  --bg-input: #0b1220;
+
+  --primary: #2563eb;
+  --primary-hover: #3b82f6;
+  --primary-light: #60a5fa;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #a1aec0;
+  --text-muted: #64748b;
+
+  --border: rgba(148, 163, 184, 0.12);
+  --border-hover: rgba(148, 163, 184, 0.22);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --transition: 0.2s ease;
 }
 
 
@@ -35,9 +63,19 @@ select {
   font: inherit;
 }
 
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
 
 /* =========================================================
-   BODY / BACKGROUND GLOBAL
+   BODY / BACKGROUND
    ========================================================= */
 
 body {
@@ -55,7 +93,9 @@ body {
       rgba(14, 165, 233, 0.08),
       transparent 30%
     ),
-    #070b12;
+    var(--bg-primary);
+
+  color: var(--text-primary);
 }
 
 
@@ -65,16 +105,18 @@ body {
 
 main {
   min-height: 100vh;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   padding: 40px 20px;
 }
 
 
 /* =========================================================
-   TÍTULOS E TEXTOS PRINCIPAIS
+   TÍTULOS PRINCIPAIS
    ========================================================= */
 
 main > h1 {
@@ -91,9 +133,11 @@ main > h1 {
 }
 
 main > p {
-  color: #94a3b8;
+  color: var(--text-secondary);
+
   font-size: 1rem;
   text-align: center;
+
   max-width: 600px;
   margin-bottom: 35px;
 }
@@ -107,8 +151,8 @@ section {
   width: min(100%, 500px);
   padding: 28px;
 
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  border-radius: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 
   background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(14px);
@@ -124,7 +168,7 @@ section h2 {
 }
 
 section p {
-  color: #94a3b8;
+  color: var(--text-secondary);
   margin-top: 8px;
 }
 
@@ -136,7 +180,7 @@ section::before {
   height: 4px;
 
   border-radius: 999px;
-  background: #2563eb;
+  background: var(--primary);
 
   margin-bottom: 20px;
 }
@@ -162,7 +206,7 @@ section::before {
 
   padding: 40px;
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   border-radius: 20px;
 
   background: rgba(20, 20, 25, 0.8);
@@ -170,11 +214,6 @@ section::before {
 
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
-
-
-/* =========================================================
-   LOGIN - CABEÇALHO
-   ========================================================= */
 
 .login-header {
   text-align: center;
@@ -194,7 +233,7 @@ section::before {
 
 .login-header p {
   margin-top: 8px;
-  opacity: 0.6;
+  color: var(--text-secondary);
 }
 
 
@@ -219,26 +258,22 @@ section::before {
   padding: 13px 14px;
 
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-hover);
 
   background: rgba(255, 255, 255, 0.05);
   color: white;
 
   outline: none;
+
+  transition: border-color var(--transition);
 }
 
 .form-group input:focus {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--primary-light);
 }
-
-
-/* =========================================================
-   LOGIN - BOTÃO
-   ========================================================= */
 
 .login-card button {
   width: 100%;
-
   padding: 14px;
 
   border: none;
@@ -248,12 +283,15 @@ section::before {
   font-weight: 700;
 
   margin-top: 8px;
+
+  transition:
+    background var(--transition),
+    transform var(--transition);
 }
 
-
-/* =========================================================
-   LOGIN - ERRO
-   ========================================================= */
+.login-card button:hover {
+  transform: translateY(-1px);
+}
 
 .login-error {
   padding: 12px;
@@ -261,8 +299,10 @@ section::before {
 
   border-radius: 8px;
 
-  background: rgba(180, 30, 30, 0.2);
-  border: 1px solid rgba(255, 80, 80, 0.2);
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+
+  color: #fca5a5;
 }
 
 
@@ -283,7 +323,7 @@ section::before {
 .loading-box {
   padding: 40px;
   text-align: center;
-  opacity: 0.6;
+  color: var(--text-secondary);
 }
 
 
@@ -304,30 +344,52 @@ section::before {
   padding: 10px 20px;
 
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
   cursor: pointer;
+  transition: background var(--transition);
 }
 
 .dashboard-card {
   padding: 24px;
 
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
 
   background: rgba(255, 255, 255, 0.04);
+
+  transition:
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.dashboard-card:hover {
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 
 /* =========================================================
-   PÁGINA DE USUÁRIOS
+   PÁGINAS PRINCIPAIS
    ========================================================= */
 
-.users-page {
-  margin-top: 30px;
+.users-page,
+.vehicles-page,
+.occurrences-page {
+  margin-top: 40px;
 
   width: min(100%, 950px);
+  max-width: 950px;
+
   padding: 28px;
+  padding-bottom: 40px;
+}
+
+section.users-page,
+section.vehicles-page,
+section.occurrences-page {
+  width: min(100%, 950px);
+  max-width: 950px;
 }
 
 
@@ -341,40 +403,59 @@ section::before {
   justify-content: space-between;
 
   gap: 20px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .page-header h2 {
   margin-bottom: 6px;
+  color: var(--text-primary);
 }
 
 .page-header p {
   margin: 0;
-  opacity: 0.6;
+
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .page-header button {
   padding: 12px 18px;
 
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
   cursor: pointer;
   font-weight: 700;
+
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+
+.page-header button:hover {
+  transform: translateY(-1px);
 }
 
 
 /* =========================================================
-   FILTROS DE USUÁRIOS / VEÍCULOS
+   FILTROS
    ========================================================= */
 
 .users-filters {
   display: grid;
-
   grid-template-columns: 2fr 1fr 1fr;
 
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+}
+
+.vehicles-page .users-filters {
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+}
+
+.occurrences-page .users-filters {
+  grid-template-columns: 2fr 1fr 1fr;
 }
 
 .users-filters input,
@@ -384,41 +465,61 @@ section::before {
   width: 100%;
   box-sizing: border-box;
 
+  min-height: 44px;
   padding: 12px 14px;
 
   border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-hover);
 
-  background: rgba(255, 255, 255, 0.05);
-  color: white;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
 
   outline: none;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+.users-filters input::placeholder,
+.modal input::placeholder {
+  color: var(--text-muted);
 }
 
 .users-filters input:focus,
 .users-filters select:focus,
 .modal input:focus,
 .modal select:focus {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--primary-light);
+
+  background: rgba(37, 99, 235, 0.05);
+
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.10);
 }
 
 .users-filters select option,
 .modal select option {
   background: #18181c;
+  color: white;
 }
 
 
 /* =========================================================
-   TABELA DE USUÁRIOS
+   TABELAS
    ========================================================= */
 
 .users-table-container {
+  width: 100%;
   overflow-x: auto;
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   border-radius: 14px;
 
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.025);
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
 
 .users-table {
@@ -429,16 +530,37 @@ section::before {
 .users-table th,
 .users-table td {
   padding: 16px;
+
   text-align: left;
 
-  border-bottom: 1px solid
-    rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .users-table th {
-  font-size: 13px;
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #94a3b8;
+
+  font-size: 12px;
+  font-weight: 700;
+
   text-transform: uppercase;
-  opacity: 0.6;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.users-table td {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.users-table tbody tr {
+  transition: background var(--transition);
+}
+
+.users-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.07);
 }
 
 .users-table tr:last-child td {
@@ -451,13 +573,16 @@ section::before {
    ========================================================= */
 
 .role-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
 
-  padding: 5px 9px;
+  padding: 5px 10px;
 
   border-radius: 6px;
 
   background: rgba(255, 255, 255, 0.08);
+
+  color: #cbd5e1;
 
   font-size: 12px;
   font-weight: 700;
@@ -465,16 +590,21 @@ section::before {
 
 .status-active,
 .status-inactive {
+  display: inline-flex;
+  align-items: center;
+
   font-size: 12px;
   font-weight: 700;
 }
 
 .status-active {
-  opacity: 0.9;
+  color: #4ade80;
+  opacity: 1;
 }
 
 .status-inactive {
-  opacity: 0.45;
+  color: #94a3b8;
+  opacity: 0.8;
 }
 
 
@@ -484,6 +614,8 @@ section::before {
 
 .user-actions {
   display: flex;
+  align-items: center;
+
   gap: 6px;
   flex-wrap: wrap;
 }
@@ -491,55 +623,133 @@ section::before {
 .user-actions button {
   padding: 7px 10px;
 
-  border: none;
+  border: 1px solid var(--border);
   border-radius: 6px;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
 
   cursor: pointer;
   font-size: 12px;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.user-actions button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
 }
 
 .danger-button {
-  background: rgba(180, 30, 30, 0.25) !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.danger-button:hover {
+  background: rgba(239, 68, 68, 0.22) !important;
 }
 
 
 /* =========================================================
-   MODAL - OVERLAY
+   MODAIS - OVERLAY GLOBAL
    ========================================================= */
 
 .modal-overlay {
-  position: fixed;
-  inset: 0;
+  position: fixed !important;
+  inset: 0 !important;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 
   padding: 20px;
 
-  background: rgba(0, 0, 0, 0.7);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(8px);
 
-  z-index: 1000;
+  z-index: 9999;
+}
+
+/* Remove qualquer decoração herdada */
+.modal-overlay::before {
+  content: none !important;
+  display: none !important;
 }
 
 
 /* =========================================================
-   MODAL
+   MODAL SIMPLES
    ========================================================= */
 
 .modal {
-  width: 100%;
+  position: relative;
+
+  width: min(500px, 100%);
   max-width: 500px;
+
+  max-height: calc(100dvh - 40px);
+
+  flex-shrink: 0;
+
+  margin: auto;
 
   padding: 28px;
 
+  overflow-y: auto;
+
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-hover);
 
   background: #151518;
 
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================================
+   MODAL CARD - ESTRUTURA PRINCIPAL
+   ========================================================= */
+
+.modal-card {
+  position: relative;
+
+  width: min(920px, 100%);
+  max-width: 920px;
+
+  max-height: calc(100dvh - 40px);
+
+  display: flex;
+  flex-direction: column;
+
+  flex-shrink: 0;
+  min-height: 0;
+
+  margin: auto;
+
+  overflow: hidden;
+
+  padding: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: var(--bg-secondary);
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(59, 130, 246, 0.03);
 }
 
 
@@ -549,128 +759,27 @@ section::before {
 
 .modal-header {
   display: flex;
-  justify-content: space-between;
-
-  gap: 20px;
-  margin-bottom: 25px;
-}
-
-.modal-header h2 {
-  margin: 0;
-}
-
-.modal-header p {
-  margin: 6px 0 0;
-  opacity: 0.6;
-}
-
-
-/* =========================================================
-   MODAL - BOTÃO FECHAR
-   ========================================================= */
-
-.modal-close {
-  width: 34px;
-  height: 34px;
-
-  border: none;
-  border-radius: 8px;
-
-  background: rgba(255, 255, 255, 0.06);
-  color: white;
-
-  font-size: 24px;
-  cursor: pointer;
-}
-
-
-/* =========================================================
-   MODAL - AÇÕES
-   ========================================================= */
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-
-  gap: 10px;
-  margin-top: 25px;
-}
-
-.modal-actions button {
-  padding: 11px 18px;
-
-  border: none;
-  border-radius: 8px;
-
-  cursor: pointer;
-}
-
-
-/* =========================================================
-   PÁGINA DE VEÍCULOS
-   ========================================================= */
-
-.vehicles-page {
-  margin-top: 40px;
-  width: min(100%, 950px);
-  padding: 28px;
-  padding-bottom: 40px;
-}
-
-
-/* =========================================================
-   FILTROS - VEÍCULOS
-   ========================================================= */
-
-.vehicles-page .users-filters {
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-}
-
-/* =========================================================
-   MODAL - VEÍCULOS
-   ========================================================= */
-
-.modal-card {
-  width: min(920px, calc(100% - 32px));
-  max-height: 90vh;
-
-  display: flex;
-  flex-direction: column;
-
-  overflow: hidden;
-
-  padding: 0;
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-
-  background: #101827;
-
-  box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(59, 130, 246, 0.03);
-}
-
-
-/* =========================================================
-   CABEÇALHO
-   ========================================================= */
-
-.modal-header {
-  display: flex;
   align-items: flex-start;
   justify-content: space-between;
 
+  flex-shrink: 0;
+
+  gap: 20px;
+
   padding: 24px 28px 20px;
 
-  border-bottom: 1px solid
-    rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border);
 
-  background: #101827;
+  background: var(--bg-secondary);
 }
 
 .modal-header > div {
   min-width: 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--text-primary);
 }
 
 .modal-header h3 {
@@ -686,7 +795,7 @@ section::before {
 .modal-header p {
   margin: 0;
 
-  color: #8d99aa;
+  color: var(--text-secondary);
 
   font-size: 13px;
   line-height: 1.5;
@@ -694,7 +803,7 @@ section::before {
 
 
 /* =========================================================
-   BOTÃO FECHAR
+   MODAL - BOTÃO FECHAR
    ========================================================= */
 
 .modal-close {
@@ -708,17 +817,14 @@ section::before {
   justify-content: center;
 
   margin-left: 20px;
-
   padding: 0;
 
-  border: 1px solid
-    rgba(255, 255, 255, 0.06);
-
+  border: 1px solid var(--border);
   border-radius: 9px;
 
   background: rgba(255, 255, 255, 0.03);
 
-  color: #8d99aa;
+  color: #94a3b8;
 
   font-size: 21px;
   line-height: 1;
@@ -726,17 +832,15 @@ section::before {
   cursor: pointer;
 
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
 .modal-close:hover {
-  background: rgba(255, 255, 255, 0.07);
-
-  border-color:
-    rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-hover);
 
   color: #ffffff;
 
@@ -745,12 +849,18 @@ section::before {
 
 
 /* =========================================================
-   FORMULÁRIO
+   FORMULÁRIOS DOS MODAIS
    ========================================================= */
 
-.vehicle-form {
+/* Formulários dentro dos modais grandes */
+.modal-card > form,
+.modal-card > .vehicle-form,
+.modal-card > .modal-form {
   display: flex;
   flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
 
   gap: 0;
 
@@ -758,10 +868,41 @@ section::before {
 
   padding: 26px 28px 28px;
 
+  overscroll-behavior: contain;
+
   scrollbar-width: thin;
-  scrollbar-color:
-    rgba(255, 255, 255, 0.14)
-    transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+/* Formulários dentro do modal simples */
+.modal > form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* =========================================================
+   FORMULÁRIO DE VEÍCULOS
+   ========================================================= */
+
+.vehicle-form {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  gap: 0;
+
+  overflow-y: auto;
+
+  padding: 26px 28px 28px;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
 
 
@@ -772,16 +913,10 @@ section::before {
 .form-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 20px 18px;
 }
-
-
-/* =========================================================
-   LABELS
-   ========================================================= */
 
 .form-grid label {
   display: flex;
@@ -791,7 +926,7 @@ section::before {
 
   min-width: 0;
 
-  color: #cbd5e1;
+  color: var(--text-primary);
 
   font-size: 13px;
   font-weight: 600;
@@ -808,17 +943,16 @@ section::before {
 .form-grid select,
 .form-grid textarea {
   width: 100%;
+  min-height: 44px;
 
   box-sizing: border-box;
 
   padding: 12px 13px;
 
-  border: 1px solid
-    rgba(255, 255, 255, 0.09);
-
+  border: 1px solid var(--border-hover);
   border-radius: 9px;
 
-  background: #0b1220;
+  background: var(--bg-input);
 
   color: #f8fafc;
 
@@ -828,63 +962,35 @@ section::before {
   font-size: 14px;
 
   transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
 }
-
-
-/* =========================================================
-   PLACEHOLDER
-   ========================================================= */
 
 .form-grid input::placeholder,
 .form-grid textarea::placeholder {
-  color: #596579;
+  color: #64748b;
 }
-
-
-/* =========================================================
-   HOVER DOS CAMPOS
-   ========================================================= */
 
 .form-grid input:hover,
 .form-grid select:hover,
 .form-grid textarea:hover {
-  border-color:
-    rgba(255, 255, 255, 0.15);
+  border-color: var(--border-hover);
 }
-
-
-/* =========================================================
-   FOCO DOS CAMPOS
-   ========================================================= */
 
 .form-grid input:focus,
 .form-grid select:focus,
 .form-grid textarea:focus {
-  border-color: #4f8cff;
+  border-color: var(--primary-light);
 
   background: #0d1627;
 
-  box-shadow:
-    0 0 0 3px
-    rgba(79, 140, 255, 0.10);
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.10);
 }
-
-
-/* =========================================================
-   SELECT
-   ========================================================= */
 
 .form-grid select {
   cursor: pointer;
 }
-
-
-/* =========================================================
-   TEXTAREA
-   ========================================================= */
 
 .form-grid textarea {
   min-height: 110px;
@@ -894,18 +1000,13 @@ section::before {
   line-height: 1.5;
 }
 
-
-/* =========================================================
-   CAMPO DE LARGURA COMPLETA
-   ========================================================= */
-
 .full-width {
   grid-column: 1 / -1;
 }
 
 
 /* =========================================================
-   ÁREA DE AÇÕES
+   MODAL - AÇÕES
    ========================================================= */
 
 .modal-actions {
@@ -913,28 +1014,22 @@ section::before {
   align-items: center;
   justify-content: flex-end;
 
+  flex-shrink: 0;
+
   gap: 10px;
 
   margin-top: 28px;
   padding-top: 20px;
 
-  border-top: 1px solid
-    rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border);
 }
-
-
-/* =========================================================
-   BOTÕES
-   ========================================================= */
 
 .modal-actions button {
   min-height: 40px;
 
   padding: 10px 17px;
 
-  border: 1px solid
-    rgba(255, 255, 255, 0.08);
-
+  border: 1px solid var(--border-hover);
   border-radius: 9px;
 
   background: rgba(255, 255, 255, 0.04);
@@ -948,59 +1043,44 @@ section::before {
   cursor: pointer;
 
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
 .modal-actions button:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.09);
 
-  border-color:
-    rgba(255, 255, 255, 0.13);
+  border-color: var(--border-hover);
 
   color: #ffffff;
 }
-
-
-/* =========================================================
-   BOTÃO PRINCIPAL
-   ========================================================= */
 
 .modal-actions button[type="submit"] {
   min-width: 120px;
 
-  border-color: #2563eb;
+  border-color: var(--primary);
 
-  background: #2563eb;
+  background: var(--primary);
 
   color: #ffffff;
 
-  box-shadow:
-    0 4px 14px
-    rgba(37, 99, 235, 0.18);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
 }
 
 .modal-actions button[type="submit"]:hover {
-  background: #3b82f6;
+  background: var(--primary-hover);
 
-  border-color: #3b82f6;
+  border-color: var(--primary-hover);
 
   transform: translateY(-1px);
 
-  box-shadow:
-    0 6px 18px
-    rgba(37, 99, 235, 0.25);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
 }
 
-
-/* =========================================================
-   BOTÕES DESABILITADOS
-   ========================================================= */
-
 .modal-actions button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
 
   cursor: not-allowed;
 
@@ -1011,37 +1091,132 @@ section::before {
 
 
 /* =========================================================
-   SCROLLBAR DO FORMULÁRIO
+   SCROLLBAR DOS FORMULÁRIOS
    ========================================================= */
 
+.modal-card > form::-webkit-scrollbar,
+.modal-card > .vehicle-form::-webkit-scrollbar,
+.modal-card > .modal-form::-webkit-scrollbar,
 .vehicle-form::-webkit-scrollbar {
   width: 6px;
 }
 
+.modal-card > form::-webkit-scrollbar-track,
+.modal-card > .vehicle-form::-webkit-scrollbar-track,
+.modal-card > .modal-form::-webkit-scrollbar-track,
 .vehicle-form::-webkit-scrollbar-track {
   background: transparent;
 }
 
+.modal-card > form::-webkit-scrollbar-thumb,
+.modal-card > .vehicle-form::-webkit-scrollbar-thumb,
+.modal-card > .modal-form::-webkit-scrollbar-thumb,
 .vehicle-form::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 10px;
 }
 
+.modal-card > form::-webkit-scrollbar-thumb:hover,
+.modal-card > .vehicle-form::-webkit-scrollbar-thumb:hover,
+.modal-card > .modal-form::-webkit-scrollbar-thumb:hover,
 .vehicle-form::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 
 /* =========================================================
-   RESPONSIVIDADE
+   STATUS DAS OCORRÊNCIAS
+   ========================================================= */
+
+.occurrence-status,
+.occurrence-priority {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.occurrence-status.open {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.occurrence-status.progress {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.occurrence-status.resolved {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.occurrence-status.cancelled {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.occurrence-priority.low {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+}
+
+.occurrence-priority.medium {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.occurrence-priority.high {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.occurrence-priority.critical {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+
+/* =========================================================
+   ACESSIBILIDADE - FOCO
+   ========================================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE - MODAIS
    ========================================================= */
 
 @media (max-width: 700px) {
-  .modal-card {
-    width: calc(100% - 20px);
+  .modal-overlay {
+    padding: 10px;
+  }
 
-    max-height: 94vh;
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 20px);
+
+    padding: 22px;
+    border-radius: 15px;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 20px);
 
     border-radius: 15px;
   }
@@ -1054,13 +1229,14 @@ section::before {
     font-size: 18px;
   }
 
-  .vehicle-form {
+  .vehicle-form,
+  .modal-card > form,
+  .modal-card > .modal-form {
     padding: 22px 20px 24px;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
-
     gap: 17px;
   }
 
@@ -1070,7 +1246,6 @@ section::before {
 
   .modal-actions {
     flex-direction: column-reverse;
-
     align-items: stretch;
   }
 
@@ -1081,11 +1256,28 @@ section::before {
 
 
 /* =========================================================
-   RESPONSIVIDADE
+   RESPONSIVIDADE - PÁGINAS
    ========================================================= */
 
 @media (max-width: 800px) {
-  .users-filters {
+  main {
+    padding: 24px 14px;
+  }
+
+  .users-page,
+  .vehicles-page,
+  .occurrences-page {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 24px;
+
+    padding: 20px;
+  }
+
+  .users-filters,
+  .vehicles-page .users-filters,
+  .occurrences-page .users-filters {
     grid-template-columns: 1fr;
   }
 
@@ -1093,8 +1285,58 @@ section::before {
     min-width: 800px;
   }
 
-  .vehicles-page .users-filters {
-    grid-template-columns: 1fr;
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-header button {
+    width: 100%;
   }
 }
 
+
+/* =========================================================
+   RESPONSIVIDADE - TELAS PEQUENAS
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .users-page,
+  .vehicles-page,
+  .occurrences-page {
+    padding: 16px;
+  }
+
+  .modal-header {
+    gap: 12px;
+  }
+
+  .modal-close {
+    margin-left: 0;
+  }
+
+  .modal-actions {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+}
+
+
+/* =========================================================
+   REDUÇÃO DE MOVIMENTO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

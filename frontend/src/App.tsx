@@ -2,13 +2,10 @@ import { useAuth } from "./contexts/AuthContext";
 import Login from "./pages/Login";
 import Users from "./pages/Users";
 import Vehicles from "./pages/Vehicles";
+import Occurrences from "./pages/Occurrences";
 
 function App() {
-  const {
-    user,
-    loading,
-    logout
-  } = useAuth();
+  const { user, loading, logout } = useAuth();
 
   if (loading) {
     return (
@@ -29,18 +26,15 @@ function App() {
         <div>
           <h1>🚔 SentinelOps</h1>
 
-          <p>
-            Bem-vindo, {user.name}
-          </p>
+          <p>Bem-vindo, {user.name}</p>
         </div>
 
-        <button onClick={logout}>
-          Sair
-        </button>
+        <button onClick={logout}>Sair</button>
       </header>
 
       <Users />
       <Vehicles />
+      <Occurrences />
     </main>
   );
 }
