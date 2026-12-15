@@ -18,6 +18,7 @@ import {
 } from "../services/user.service";
 
 import { useAuth } from "../contexts/AuthContext";
+import Modal from "../components/Modal";
 
 const roles: UserRole[] = [
   "ADMIN",
@@ -156,35 +157,22 @@ export default function Users() {
       role: UserRole;
     }
   ) {
-    try {
-      if (editingUser) {
-        await updateUser(
-          editingUser._id,
-          {
-            name: data.name,
-            email: data.email,
-            role: data.role
-          }
-        );
-      } else {
-        await createUser({
-          name: data.name,
-          email: data.email,
-          password: data.password || "",
-          role: data.role
-        });
-      }
-
-      closeModal();
-
-      await loadUsers();
-    } catch (error) {
-      console.error(error);
-
-      alert(
-        "Não foi possível salvar o usuário."
-      );
+    if (editingUser) {
+      await updateUser(editingUser._id, {
+        name: data.name,
+        email: data.email,
+        role: data.role
+      });
+    } else {
+      await createUser({
+        name: data.name,
+        email: data.email,
+        password: data.password || "",
+        role: data.role
+      });
     }
+
+    await loadUsers();
   }
 
   return (
@@ -435,154 +423,129 @@ function UserModal({
   onClose,
   onSave
 }: UserModalProps) {
-  const [name, setName] =
-    useState(user?.name || "");
+  const [name, setName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState<UserRole>(user?.role || "AGENTE");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
-  const [email, setEmail] =
-    useState(user?.email || "");
-
-  const [password, setPassword] =
-    useState("");
-
-  const [role, setRole] =
-    useState<UserRole>(
-      user?.role || "AGENTE"
-    );
-
-  const [saving, setSaving] =
-    useState(false);
-
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    setSaving(true);
+    setError("");
 
     try {
+      setSaving(true);
+
       await onSave({
-        name,
-        email,
+        name: name.trim(),
+        email: email.trim(),
         password,
         role
       });
+
+      onClose();
+    } catch (submitError) {
+      console.error("Erro ao salvar usuário:", submitError);
+      setError("Não foi possível salvar o usuário. Verifique os dados e tente novamente.");
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <div className="modal-overlay">
-      <div className="modal">
-        <div className="modal-header">
-          <div>
-            <h2>
-              {user
-                ? "Editar usuário"
-                : "Novo usuário"}
-            </h2>
-
-            <p>
-              {user
-                ? "Atualize os dados da conta."
-                : "Cadastre um novo usuário."}
-            </p>
+    <Modal
+      title={user ? "Editar usuário" : "Novo usuário"}
+      description={
+        user
+          ? "Atualize os dados da conta."
+          : "Cadastre um novo usuário."
+      }
+      onClose={onClose}
+      size="sm"
+    >
+      <form
+        className="modal-form modal-form--stacked"
+        onSubmit={handleSubmit}
+      >
+        {error && (
+          <div className="login-error" role="alert">
+            {error}
           </div>
+        )}
 
-          <button
-            className="modal-close"
-            onClick={onClose}
-          >
-            ×
-          </button>
+        <div className="form-group">
+          <label htmlFor="user-name">Nome</label>
+          <input
+            id="user-name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            required
+            minLength={3}
+            autoComplete="name"
+          />
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>Nome</label>
+        <div className="form-group">
+          <label htmlFor="user-email">E-mail</label>
+          <input
+            id="user-email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+            autoComplete="email"
+          />
+        </div>
 
+        {!user && (
+          <div className="form-group">
+            <label htmlFor="user-password">Senha</label>
             <input
-              value={name}
-              onChange={(event) =>
-                setName(event.target.value)
-              }
+              id="user-password"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
               required
-              minLength={3}
+              minLength={8}
+              autoComplete="new-password"
             />
           </div>
+        )}
 
-          <div className="form-group">
-            <label>E-mail</label>
+        <div className="form-group">
+          <label htmlFor="user-role">Perfil</label>
+          <select
+            id="user-role"
+            value={role}
+            onChange={(event) => setRole(event.target.value as UserRole)}
+          >
+            {roles.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </div>
 
-            <input
-              type="email"
-              value={email}
-              onChange={(event) =>
-                setEmail(event.target.value)
-              }
-              required
-            />
-          </div>
+        <div className="modal-actions">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={saving}
+          >
+            Cancelar
+          </button>
 
-          {!user && (
-            <div className="form-group">
-              <label>Senha</label>
-
-              <input
-                type="password"
-                value={password}
-                onChange={(event) =>
-                  setPassword(
-                    event.target.value
-                  )
-                }
-                required
-                minLength={8}
-              />
-            </div>
-          )}
-
-          <div className="form-group">
-            <label>Perfil</label>
-
-            <select
-              value={role}
-              onChange={(event) =>
-                setRole(
-                  event.target.value as UserRole
-                )
-              }
-            >
-              {roles.map((item) => (
-                <option
-                  key={item}
-                  value={item}
-                >
-                  {item}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="modal-actions">
-            <button
-              type="button"
-              onClick={onClose}
-            >
-              Cancelar
-            </button>
-
-            <button
-              type="submit"
-              disabled={saving}
-            >
-              {saving
-                ? "Salvando..."
+          <button type="submit" disabled={saving}>
+            {saving
+              ? "Salvando..."
+              : user
+                ? "Salvar alterações"
                 : "Salvar usuário"}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+          </button>
+        </div>
+      </form>
+    </Modal>
   );
 }
