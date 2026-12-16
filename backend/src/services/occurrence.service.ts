@@ -11,6 +11,10 @@ import type {
   OccurrenceFilters
 } from "../types/occurrence.types.js";
 
+import {
+  Vehicle
+} from "../models/vehicle.model.js";
+
 export async function getOccurrences(
   filters: OccurrenceFilters = {}
 ) {
@@ -124,6 +128,19 @@ export async function createOccurrence(
   data: CreateOccurrenceData,
   userId: string
 ) {
+  if (data.vehicle) {
+    const vehicle =
+      await Vehicle.findById(
+        data.vehicle
+      );
+
+    if (!vehicle) {
+      throw new Error(
+        "Veículo informado não encontrado."
+      );
+    }
+  }
+
   return Occurrence.create({
     ...data,
     createdBy: userId
@@ -134,6 +151,19 @@ export async function updateOccurrence(
   occurrenceId: string,
   data: UpdateOccurrenceData
 ) {
+  if (data.vehicle) {
+    const vehicle =
+      await Vehicle.findById(
+        data.vehicle
+      );
+
+    if (!vehicle) {
+      throw new Error(
+        "Veículo informado não encontrado."
+      );
+    }
+  }
+
   return Occurrence.findByIdAndUpdate(
     occurrenceId,
     data,
