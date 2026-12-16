@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { Occurrence } from "../models/occurrence.model.js";
+import { Vehicle } from "../models/vehicle.model.js";
 export async function getOccurrences(filters = {}) {
     const query = {};
     if (filters.search) {
@@ -52,12 +53,24 @@ export async function getOccurrenceById(occurrenceId) {
         .populate("createdBy", "name email role");
 }
 export async function createOccurrence(data, userId) {
+    if (data.vehicle) {
+        const vehicle = await Vehicle.findById(data.vehicle);
+        if (!vehicle) {
+            throw new Error("Veículo informado não encontrado.");
+        }
+    }
     return Occurrence.create({
         ...data,
         createdBy: userId
     });
 }
 export async function updateOccurrence(occurrenceId, data) {
+    if (data.vehicle) {
+        const vehicle = await Vehicle.findById(data.vehicle);
+        if (!vehicle) {
+            throw new Error("Veículo informado não encontrado.");
+        }
+    }
     return Occurrence.findByIdAndUpdate(occurrenceId, data, {
         new: true,
         runValidators: true

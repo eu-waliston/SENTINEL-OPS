@@ -1,46 +1,33 @@
-import { createOccurrence, deleteOccurrence, getOccurrenceById, getOccurrences, updateOccurrence, updateOccurrenceStatus } from "../services/occurrence.service.js";
+import { createOccurrence, deleteOccurrence, getOccurrenceById, getOccurrences, updateOccurrence, updateOccurrenceStatus, } from "../services/occurrence.service.js";
 export async function listOccurrences(req, res) {
     try {
         const occurrences = await getOccurrences({
-            search: typeof req.query.search ===
-                "string"
-                ? req.query.search
-                : undefined,
-            type: typeof req.query.type ===
-                "string"
+            search: typeof req.query.search === "string" ? req.query.search : undefined,
+            type: typeof req.query.type === "string"
                 ? req.query.type
                 : undefined,
-            status: typeof req.query.status ===
-                "string"
+            status: typeof req.query.status === "string"
                 ? req.query.status
                 : undefined,
-            priority: typeof req.query.priority ===
-                "string"
+            priority: typeof req.query.priority === "string"
                 ? req.query.priority
                 : undefined,
-            vehicle: typeof req.query.vehicle ===
-                "string"
-                ? req.query.vehicle
-                : undefined,
-            startDate: typeof req.query.startDate ===
-                "string"
+            vehicle: typeof req.query.vehicle === "string" ? req.query.vehicle : undefined,
+            startDate: typeof req.query.startDate === "string"
                 ? req.query.startDate
                 : undefined,
-            endDate: typeof req.query.endDate ===
-                "string"
-                ? req.query.endDate
-                : undefined
+            endDate: typeof req.query.endDate === "string" ? req.query.endDate : undefined,
         });
         return res.json({
             success: true,
-            data: occurrences
+            data: occurrences,
         });
     }
     catch (error) {
         console.error(error);
         return res.status(500).json({
             success: false,
-            message: "Erro ao listar ocorrências."
+            message: "Erro ao listar ocorrências.",
         });
     }
 }
@@ -51,19 +38,19 @@ export async function getOccurrence(req, res) {
         if (!occurrence) {
             return res.status(404).json({
                 success: false,
-                message: "Ocorrência não encontrada."
+                message: "Ocorrência não encontrada.",
             });
         }
         return res.json({
             success: true,
-            data: occurrence
+            data: occurrence,
         });
     }
     catch (error) {
         console.error(error);
         return res.status(500).json({
             success: false,
-            message: "Erro ao consultar ocorrência."
+            message: "Erro ao consultar ocorrência.",
         });
     }
 }
@@ -73,20 +60,22 @@ export async function create(req, res) {
         if (!userId) {
             return res.status(401).json({
                 success: false,
-                message: "Usuário não autenticado."
+                message: "Usuário não autenticado.",
             });
         }
         const occurrence = await createOccurrence(req.body, userId);
         return res.status(201).json({
             success: true,
-            data: occurrence
+            data: occurrence,
         });
     }
     catch (error) {
         console.error(error);
         return res.status(400).json({
             success: false,
-            message: "Não foi possível criar a ocorrência."
+            message: error instanceof Error
+                ? error.message
+                : "Não foi possível criar a ocorrência.",
         });
     }
 }
@@ -97,19 +86,21 @@ export async function update(req, res) {
         if (!occurrence) {
             return res.status(404).json({
                 success: false,
-                message: "Ocorrência não encontrada."
+                message: "Ocorrência não encontrada.",
             });
         }
         return res.json({
             success: true,
-            data: occurrence
+            data: occurrence,
         });
     }
     catch (error) {
         console.error(error);
         return res.status(400).json({
             success: false,
-            message: "Não foi possível atualizar a ocorrência."
+            message: error instanceof Error
+                ? error.message
+                : "Não foi possível atualizar a ocorrência.",
         });
     }
 }
@@ -120,19 +111,19 @@ export async function updateStatus(req, res) {
         if (!occurrence) {
             return res.status(404).json({
                 success: false,
-                message: "Ocorrência não encontrada."
+                message: "Ocorrência não encontrada.",
             });
         }
         return res.json({
             success: true,
-            data: occurrence
+            data: occurrence,
         });
     }
     catch (error) {
         console.error(error);
         return res.status(400).json({
             success: false,
-            message: "Não foi possível alterar o status."
+            message: "Não foi possível alterar o status.",
         });
     }
 }
@@ -143,19 +134,19 @@ export async function remove(req, res) {
         if (!occurrence) {
             return res.status(404).json({
                 success: false,
-                message: "Ocorrência não encontrada."
+                message: "Ocorrência não encontrada.",
             });
         }
         return res.json({
             success: true,
-            message: "Ocorrência excluída com sucesso."
+            message: "Ocorrência excluída com sucesso.",
         });
     }
     catch (error) {
         console.error(error);
         return res.status(500).json({
             success: false,
-            message: "Não foi possível excluir a ocorrência."
+            message: "Não foi possível excluir a ocorrência.",
         });
     }
 }

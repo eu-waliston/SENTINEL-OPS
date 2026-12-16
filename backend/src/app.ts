@@ -12,6 +12,8 @@ import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 import occurrenceRoutes from "./routes/occurrence.routes.js";
 
+import boRoutes from "./routes/bo.routes.js";
+
 // ============================================================
 // CONFIGURAÇÃO DA APLICAÇÃO
 // ============================================================
@@ -63,6 +65,8 @@ app.use("/api/users", userRoutes);
 app.use("/api/vehicles", vehicleRoutes);
 
 app.use("/api/occurrences", occurrenceRoutes);
+
+app.use("/api/bos", boRoutes);
 
 // ============================================================
 // MIDDLEWARES DE TRATAMENTO DE ERROS

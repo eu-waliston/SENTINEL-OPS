@@ -375,7 +375,8 @@ section::before {
 
 .users-page,
 .vehicles-page,
-.occurrences-page {
+.occurrences-page,
+.bulletins-page {
   margin-top: 40px;
 
   width: min(100%, 950px);
@@ -387,7 +388,8 @@ section::before {
 
 section.users-page,
 section.vehicles-page,
-section.occurrences-page {
+section.occurrences-page,
+section.bulletins-page {
   width: min(100%, 950px);
   max-width: 950px;
 }
@@ -686,6 +688,50 @@ section.occurrences-page {
 .modal-overlay::before {
   content: none !important;
   display: none !important;
+}
+
+
+/* =========================================================
+   CORREÇÃO DEFINITIVA - MODAIS CENTRALIZADOS NA VIEWPORT
+   ========================================================= */
+
+/*
+  O backdrop-filter global das sections (e propriedades como
+  transform/filter/contain em wrappers) pode transformar um
+  elemento position: fixed em relativo ao contêiner ancestral.
+
+  Enquanto houver um modal aberto, removemos essas propriedades
+  somente dos ancestrais do modal. Assim o overlay volta a usar
+  a janela inteira como referência, sem alterar o layout normal.
+*/
+body:has(.modal-overlay) *:has(.modal-overlay) {
+  transform: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  perspective: none !important;
+  contain: none !important;
+  will-change: auto !important;
+}
+
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  margin: 0 !important;
+  z-index: 2147483647 !important;
 }
 
 
@@ -1188,6 +1234,175 @@ section.occurrences-page {
   color: #f87171;
 }
 
+/* ================================
+   BOLETINS DE OCORRÊNCIA
+================================ */
+
+.bulletins-page {
+  margin-top: 40px;
+  padding-bottom: 40px;
+}
+
+.bo-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.bo-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.bo-summary-card span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.bo-summary-card strong {
+  color: #f8fafc;
+  font-size: 28px;
+}
+
+.bo-filters {
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+}
+
+.bo-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bo-draft {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+}
+
+.bo-registered {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.bo-analysis {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.bo-completed {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.bo-cancelled {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.bo-protocol {
+  margin-top: 10px;
+  color: #60a5fa;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.bo-protocol-table {
+  color: #60a5fa;
+  white-space: nowrap;
+}
+
+.bo-actions {
+  flex-wrap: wrap;
+  min-width: 180px;
+}
+
+.bo-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 8px;
+  background: rgba(34, 197, 94, 0.08);
+  color: #86efac;
+  font-size: 14px;
+}
+
+.bo-notice button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.bulletin-modal {
+  width: min(850px, 100%);
+}
+
+.bo-readonly-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.bo-readonly-info strong {
+  color: #e2e8f0;
+}
+
+.bulletin-modal form,
+.bulletin-modal .modal-form {
+  box-sizing: border-box;
+  padding: 26px 28px 28px;
+}
+
+@media (max-width: 1000px) {
+  .bo-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bo-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bo-filters,
+  .bo-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .bo-actions {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 700px) {
+  .bulletin-modal form,
+  .bulletin-modal .modal-form {
+    padding: 22px 20px 24px;
+  }
+}
+
 
 /* =========================================================
    ACESSIBILIDADE - FOCO
@@ -1262,7 +1477,8 @@ textarea:focus-visible {
 
   .users-page,
   .vehicles-page,
-  .occurrences-page {
+  .occurrences-page,
+  .bulletins-page {
     width: 100%;
     max-width: 100%;
 
@@ -1303,7 +1519,8 @@ textarea:focus-visible {
 
   .users-page,
   .vehicles-page,
-  .occurrences-page {
+  .occurrences-page,
+  .bulletins-page {
     padding: 16px;
   }
 
