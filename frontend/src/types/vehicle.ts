@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type VehicleStatus =
   "REGULAR" | "PENDENTE" | "RESTRITO" | "LOCALIZADO" | "INATIVO";
 

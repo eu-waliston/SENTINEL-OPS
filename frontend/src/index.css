@@ -689,33 +689,6 @@ section.occurrences-page {
 }
 
 
-/* =========================================================
-   MODAL SIMPLES
-   ========================================================= */
-
-.modal {
-  position: relative;
-
-  width: min(500px, 100%);
-  max-width: 500px;
-
-  max-height: calc(100dvh - 40px);
-
-  flex-shrink: 0;
-
-  margin: auto;
-
-  padding: 28px;
-
-  overflow-y: auto;
-
-  border-radius: 18px;
-  border: 1px solid var(--border-hover);
-
-  background: #151518;
-
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-}
 
 
 /* =========================================================
@@ -752,6 +725,22 @@ section.occurrences-page {
     0 0 0 1px rgba(59, 130, 246, 0.03);
 }
 
+
+/* Variações de largura do mesmo componente */
+.modal-card--sm {
+  width: min(500px, 100%);
+  max-width: 500px;
+}
+
+.modal-card--md {
+  width: min(720px, 100%);
+  max-width: 720px;
+}
+
+.modal-card--lg {
+  width: min(920px, 100%);
+  max-width: 920px;
+}
 
 /* =========================================================
    MODAL - CABEÇALHO
@@ -852,10 +841,7 @@ section.occurrences-page {
    FORMULÁRIOS DOS MODAIS
    ========================================================= */
 
-/* Formulários dentro dos modais grandes */
-.modal-card > form,
-.modal-card > .vehicle-form,
-.modal-card > .modal-form {
+.modal-form {
   display: flex;
   flex-direction: column;
 
@@ -874,36 +860,68 @@ section.occurrences-page {
   scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
 
-/* Formulários dentro do modal simples */
-.modal > form {
-  display: flex;
-  flex-direction: column;
+/* Formulário compacto usado no cadastro de usuários */
+.modal-form--stacked {
   gap: 16px;
 }
 
-
-/* =========================================================
-   FORMULÁRIO DE VEÍCULOS
-   ========================================================= */
-
-.vehicle-form {
-  display: flex;
-  flex-direction: column;
-
-  flex: 1;
-  min-height: 0;
-
-  gap: 0;
-
-  overflow-y: auto;
-
-  padding: 26px 28px 28px;
-
-  overscroll-behavior: contain;
-
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+.modal-form--stacked .form-group {
+  margin: 0;
 }
+
+.modal-form--stacked .form-group label {
+  display: block;
+  margin: 0 0 8px;
+
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modal-form--stacked .form-group input,
+.modal-form--stacked .form-group select {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 12px 13px;
+
+  border: 1px solid var(--border-hover);
+  border-radius: 9px;
+
+  background: var(--bg-input);
+  color: var(--text-primary);
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+.modal-form--stacked .form-group input:focus,
+.modal-form--stacked .form-group select:focus {
+  border-color: var(--primary-light);
+  background: #0d1627;
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.10);
+}
+
+.modal-form--stacked .form-group select {
+  cursor: pointer;
+}
+
+.modal-form--stacked .modal-actions {
+  margin-top: 8px;
+}
+
+.modal-form > .login-error {
+  flex-shrink: 0;
+  margin-bottom: 18px;
+}
+
 
 
 /* =========================================================
@@ -1094,34 +1112,23 @@ section.occurrences-page {
    SCROLLBAR DOS FORMULÁRIOS
    ========================================================= */
 
-.modal-card > form::-webkit-scrollbar,
-.modal-card > .vehicle-form::-webkit-scrollbar,
-.modal-card > .modal-form::-webkit-scrollbar,
-.vehicle-form::-webkit-scrollbar {
+.modal-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-card > form::-webkit-scrollbar-track,
-.modal-card > .vehicle-form::-webkit-scrollbar-track,
-.modal-card > .modal-form::-webkit-scrollbar-track,
-.vehicle-form::-webkit-scrollbar-track {
+.modal-form::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.modal-card > form::-webkit-scrollbar-thumb,
-.modal-card > .vehicle-form::-webkit-scrollbar-thumb,
-.modal-card > .modal-form::-webkit-scrollbar-thumb,
-.vehicle-form::-webkit-scrollbar-thumb {
+.modal-form::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.14);
   border-radius: 10px;
 }
 
-.modal-card > form::-webkit-scrollbar-thumb:hover,
-.modal-card > .vehicle-form::-webkit-scrollbar-thumb:hover,
-.modal-card > .modal-form::-webkit-scrollbar-thumb:hover,
-.vehicle-form::-webkit-scrollbar-thumb:hover {
+.modal-form::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.22);
 }
+
 
 
 /* =========================================================
@@ -1204,15 +1211,6 @@ textarea:focus-visible {
     padding: 10px;
   }
 
-  .modal {
-    width: 100%;
-    max-width: 100%;
-    max-height: calc(100dvh - 20px);
-
-    padding: 22px;
-    border-radius: 15px;
-  }
-
   .modal-card {
     width: 100%;
     max-width: 100%;
@@ -1229,9 +1227,7 @@ textarea:focus-visible {
     font-size: 18px;
   }
 
-  .vehicle-form,
-  .modal-card > form,
-  .modal-card > .modal-form {
+  .modal-form {
     padding: 22px 20px 24px;
   }
 

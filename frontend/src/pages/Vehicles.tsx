@@ -76,26 +76,15 @@ export default function Vehicles() {
   }
 
   async function handleSaveVehicle(data: CreateVehicleData) {
-    try {
-      setError("");
+    setError("");
 
-      if (editingVehicle) {
-        await updateVehicle(editingVehicle._id, data);
-      } else {
-        await createVehicle(data);
-      }
-
-      closeModal();
-      await loadVehicles();
-    } catch (error) {
-      console.error(error);
-
-      setError(
-        editingVehicle
-          ? "Não foi possível atualizar o veículo."
-          : "Não foi possível cadastrar o veículo."
-      );
+    if (editingVehicle) {
+      await updateVehicle(editingVehicle._id, data);
+    } else {
+      await createVehicle(data);
     }
+
+    await loadVehicles();
   }
 
   async function loadVehicles() {

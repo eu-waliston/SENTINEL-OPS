@@ -238,8 +238,6 @@ export default function Occurrences() {
         await createOccurrence(data);
       }
 
-      closeModal();
-
       await loadOccurrences();
     } catch (error) {
       console.error("Erro ao salvar ocorrência:", error);
