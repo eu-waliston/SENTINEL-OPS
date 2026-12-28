@@ -1,0 +1,45 @@
+/* =========================================================
+   AÇÕES DOS USUÁRIOS
+   ========================================================= */
+
+.user-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.user-actions button {
+  padding: 7px 10px;
+
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+
+  cursor: pointer;
+  font-size: 12px;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.user-actions button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.danger-button {
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.danger-button:hover {
+  background: rgba(239, 68, 68, 0.22) !important;
+}

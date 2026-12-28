@@ -1,0 +1,56 @@
+/* =========================================================
+   STATUS DAS OCORRÊNCIAS
+   ========================================================= */
+
+.occurrence-status,
+.occurrence-priority {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.occurrence-status.open {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.occurrence-status.progress {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.occurrence-status.resolved {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.occurrence-status.cancelled {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.occurrence-priority.low {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+}
+
+.occurrence-priority.medium {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.occurrence-priority.high {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.occurrence-priority.critical {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}

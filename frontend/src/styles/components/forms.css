@@ -1,0 +1,230 @@
+/* =========================================================
+   LOGIN - FORMULÁRIO
+   ========================================================= */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 13px 14px;
+
+  border-radius: 10px;
+  border: 1px solid var(--border-hover);
+
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+
+  outline: none;
+
+  transition: border-color var(--transition);
+}
+
+.form-group input:focus {
+  border-color: var(--primary-light);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+
+  border: none;
+  border-radius: 10px;
+
+  cursor: pointer;
+  font-weight: 700;
+
+  margin-top: 8px;
+
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+
+.login-card button:hover {
+  transform: translateY(-1px);
+}
+
+.login-error {
+  padding: 12px;
+  margin-bottom: 16px;
+
+  border-radius: 8px;
+
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+
+  color: #fca5a5;
+}
+
+/* =========================================================
+   FILTROS
+   ========================================================= */
+
+.users-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.vehicles-page .users-filters {
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+}
+
+.occurrences-page .users-filters {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+.users-filters input,
+.users-filters select,
+.modal input,
+.modal select {
+  width: 100%;
+  box-sizing: border-box;
+
+  min-height: 44px;
+  padding: 12px 14px;
+
+  border-radius: 9px;
+  border: 1px solid var(--border-hover);
+
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+
+  outline: none;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+.users-filters input::placeholder,
+.modal input::placeholder {
+  color: var(--text-muted);
+}
+
+.users-filters input:focus,
+.users-filters select:focus,
+.modal input:focus,
+.modal select:focus {
+  border-color: var(--primary-light);
+
+  background: rgba(37, 99, 235, 0.05);
+
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.10);
+}
+
+.users-filters select option,
+.modal select option {
+  background: #18181c;
+  color: white;
+}
+
+/* =========================================================
+   GRID DOS CAMPOS
+   ========================================================= */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px 18px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  color: var(--text-primary);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+/* =========================================================
+   CAMPOS
+   ========================================================= */
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  width: 100%;
+  min-height: 44px;
+
+  box-sizing: border-box;
+
+  padding: 12px 13px;
+
+  border: 1px solid var(--border-hover);
+  border-radius: 9px;
+
+  background: var(--bg-input);
+
+  color: #f8fafc;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+.form-grid input::placeholder,
+.form-grid textarea::placeholder {
+  color: #64748b;
+}
+
+.form-grid input:hover,
+.form-grid select:hover,
+.form-grid textarea:hover {
+  border-color: var(--border-hover);
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+  border-color: var(--primary-light);
+
+  background: #0d1627;
+
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.10);
+}
+
+.form-grid select {
+  cursor: pointer;
+}
+
+.form-grid textarea {
+  min-height: 110px;
+
+  resize: vertical;
+
+  line-height: 1.5;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
