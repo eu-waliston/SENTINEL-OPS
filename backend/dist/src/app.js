@@ -9,6 +9,7 @@ import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 import occurrenceRoutes from "./routes/occurrence.routes.js";
 import boRoutes from "./routes/bo.routes.js";
+import personRoutes from "./routes/person.routes.js";
 // ============================================================
 // CONFIGURAÇÃO DA APLICAÇÃO
 // ============================================================
@@ -44,6 +45,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/vehicles", vehicleRoutes);
 app.use("/api/occurrences", occurrenceRoutes);
 app.use("/api/bos", boRoutes);
+app.use("/api/people", personRoutes);
 // ============================================================
 // MIDDLEWARES DE TRATAMENTO DE ERROS
 // ============================================================
