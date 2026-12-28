@@ -100,7 +100,8 @@
   .users-page,
   .vehicles-page,
   .occurrences-page,
-  .bulletins-page {
+  .bulletins-page,
+  .people-page {
     padding: 16px;
   }
 
