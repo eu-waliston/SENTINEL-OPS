@@ -1,10 +1,10 @@
-import { createBulletin, deleteBulletin, getBulletinById, getBulletins, updateBulletin, updateBulletinStatus } from "../services/bo.service.js";
+import { createBulletin, deleteBulletin, getBulletinById, getBulletins, updateBulletin, updateBulletinStatus, } from "../services/bo.service.js";
 const validStatuses = [
     "RASCUNHO",
     "REGISTRADO",
     "EM_ANALISE",
     "CONCLUIDO",
-    "CANCELADO"
+    "CANCELADO",
 ];
 const validNatures = [
     "ABORDAGEM",
@@ -14,12 +14,10 @@ const validNatures = [
     "DANO",
     "PERTURBACAO",
     "DESAPARECIMENTO",
-    "OUTRA"
+    "OUTRA",
 ];
 function queryValue(value) {
-    return typeof value === "string"
-        ? value
-        : undefined;
+    return typeof value === "string" ? value : undefined;
 }
 function pickBody(body, fields) {
     const result = {};
@@ -38,24 +36,23 @@ const editableFields = [
     "eventDateTime",
     "eventLocation",
     "reporterName",
-    "reviewNotes"
+    "reviewNotes",
 ];
 export async function listBulletins(req, res) {
     try {
         const status = queryValue(req.query.status);
         const nature = queryValue(req.query.nature);
-        if (status &&
-            !validStatuses.includes(status)) {
+        if (status && !validStatuses.includes(status)) {
             return res.status(400).json({
                 success: false,
-                message: "Status inválido."
+                message: "Status inválido.",
             });
         }
         if (nature &&
             !validNatures.includes(nature)) {
             return res.status(400).json({
                 success: false,
-                message: "Natureza inválida."
+                message: "Natureza inválida.",
             });
         }
         const data = await getBulletins({
@@ -63,20 +60,18 @@ export async function listBulletins(req, res) {
             status: status,
             nature: nature,
             startDate: queryValue(req.query.startDate),
-            endDate: queryValue(req.query.endDate)
+            endDate: queryValue(req.query.endDate),
         });
         return res.json({
             success: true,
-            data
+            data,
         });
     }
     catch (error) {
         console.error(error);
         return res.status(400).json({
             success: false,
-            message: error instanceof Error
-                ? error.message
-                : "Erro ao listar boletins."
+            message: error instanceof Error ? error.message : "Erro ao listar boletins.",
         });
     }
 }
@@ -87,19 +82,19 @@ export async function getBulletin(req, res) {
         if (!data) {
             return res.status(404).json({
                 success: false,
-                message: "Boletim não encontrado."
+                message: "Boletim não encontrado.",
             });
         }
         return res.json({
             success: true,
-            data
+            data,
         });
     }
     catch (error) {
         console.error(error);
         return res.status(500).json({
             success: false,
-            message: "Erro ao consultar boletim."
+            message: "Erro ao consultar boletim.",
         });
     }
 }
@@ -109,7 +104,7 @@ export async function create(req, res) {
         if (!userId) {
             return res.status(401).json({
                 success: false,
-                message: "Usuário não autenticado."
+                message: "Usuário não autenticado.",
             });
         }
         const data = pickBody(req.body, [
@@ -119,12 +114,12 @@ export async function create(req, res) {
             "description",
             "eventDateTime",
             "eventLocation",
-            "reporterName"
+            "reporterName",
         ]);
         const bulletin = await createBulletin(data, userId);
         return res.status(201).json({
             success: true,
-            data: bulletin
+            data: bulletin,
         });
     }
     catch (error) {
@@ -133,7 +128,7 @@ export async function create(req, res) {
             success: false,
             message: error instanceof Error
                 ? error.message
-                : "Não foi possível criar o boletim."
+                : "Não foi possível criar o boletim.",
         });
     }
 }
@@ -145,12 +140,12 @@ export async function update(req, res) {
         if (!bulletin) {
             return res.status(404).json({
                 success: false,
-                message: "Boletim não encontrado."
+                message: "Boletim não encontrado.",
             });
         }
         return res.json({
             success: true,
-            data: bulletin
+            data: bulletin,
         });
     }
     catch (error) {
@@ -159,7 +154,7 @@ export async function update(req, res) {
             success: false,
             message: error instanceof Error
                 ? error.message
-                : "Não foi possível atualizar o boletim."
+                : "Não foi possível atualizar o boletim.",
         });
     }
 }
@@ -170,7 +165,7 @@ export async function updateStatus(req, res) {
         if (!validStatuses.includes(status)) {
             return res.status(400).json({
                 success: false,
-                message: "Status inválido."
+                message: "Status inválido.",
             });
         }
         const userId = req.user?.userId;
@@ -178,31 +173,29 @@ export async function updateStatus(req, res) {
         if (!userId || !role) {
             return res.status(401).json({
                 success: false,
-                message: "Usuário não autenticado."
+                message: "Usuário não autenticado.",
             });
         }
-        const bulletin = await updateBulletinStatus(id, status, {
-            userId,
-            role
-        });
+        const note = typeof req.body.note === "string" ? req.body.note : undefined;
+        const bulletin = await updateBulletinStatus(id, status, { userId, role }, note);
         if (!bulletin) {
             return res.status(404).json({
                 success: false,
-                message: "Boletim não encontrado."
+                message: "Boletim não encontrado.",
             });
         }
         return res.json({
             success: true,
-            data: bulletin
+            data: bulletin,
         });
     }
     catch (error) {
         console.error(error);
-        return res.status(403).json({
+        return res.status(400).json({
             success: false,
             message: error instanceof Error
                 ? error.message
-                : "Não foi possível alterar o status."
+                : "Não foi possível alterar o status.",
         });
     }
 }
@@ -213,19 +206,21 @@ export async function remove(req, res) {
         if (!bulletin) {
             return res.status(404).json({
                 success: false,
-                message: "Boletim não encontrado."
+                message: "Boletim não encontrado.",
             });
         }
         return res.json({
             success: true,
-            message: "Boletim excluído."
+            message: "Boletim excluído.",
         });
     }
     catch (error) {
         console.error(error);
-        return res.status(500).json({
+        return res.status(400).json({
             success: false,
-            message: "Erro ao excluir boletim."
+            message: error instanceof Error
+                ? error.message
+                : "Não foi possível excluir o boletim.",
         });
     }
 }

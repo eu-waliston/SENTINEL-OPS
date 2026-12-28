@@ -4,6 +4,7 @@ import Users from "./pages/Users";
 import Vehicles from "./pages/Vehicles";
 import Occurrences from "./pages/Occurrences";
 import Bulletins from "./pages/Bulletins";
+import People from "./pages/People";
 
 function App() {
   const { user, loading, logout } = useAuth();
@@ -37,6 +38,7 @@ function App() {
       <Vehicles />
       <Occurrences />
       <Bulletins />
+      <People />
     </main>
   );
 }

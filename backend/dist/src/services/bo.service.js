@@ -2,13 +2,49 @@ import mongoose from "mongoose";
 import { Bulletin } from "../models/bo.model.js";
 import { BoSequence } from "../models/boSequence.model.js";
 import { Occurrence } from "../models/occurrence.model.js";
+const allowedTransitions = {
+    RASCUNHO: [
+        "REGISTRADO",
+        "CANCELADO"
+    ],
+    REGISTRADO: [
+        "EM_ANALISE",
+        "CANCELADO"
+    ],
+    EM_ANALISE: [
+        "CONCLUIDO",
+        "CANCELADO"
+    ],
+    CONCLUIDO: [],
+    CANCELADO: []
+};
+function isDuplicateKeyError(error) {
+    return (typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === 11000);
+}
 async function generateProtocolNumber() {
     const year = new Date().getFullYear();
-    const counter = await BoSequence.findOneAndUpdate({ key: `bo-${year}` }, { $inc: { value: 1 } }, {
-        new: true,
-        upsert: true,
-        setDefaultsOnInsert: true
-    });
+    const key = `bo-${year}`;
+    let counter;
+    try {
+        counter = await BoSequence.findOneAndUpdate({ key }, { $inc: { value: 1 } }, {
+            new: true,
+            upsert: true,
+            setDefaultsOnInsert: true
+        });
+    }
+    catch (error) {
+        // Trata a corrida de criação do primeiro contador do ano.
+        if (!isDuplicateKeyError(error)) {
+            throw error;
+        }
+        counter = await BoSequence.findOneAndUpdate({ key }, { $inc: { value: 1 } }, { new: true });
+    }
+    if (!counter) {
+        throw new Error("Não foi possível gerar o número do boletim.");
+    }
     return `SIM-BO-${year}-${String(counter.value).padStart(6, "0")}`;
 }
 function escapeRegex(value) {
@@ -18,7 +54,8 @@ function populateBo(query) {
     return query
         .populate("occurrence", "title type status dateTime location")
         .populate("createdBy", "name email role")
-        .populate("reviewedBy", "name email role");
+        .populate("reviewedBy", "name email role")
+        .populate("statusHistory.changedBy", "name email role");
 }
 export async function getBulletins(filters = {}) {
     const query = {};
@@ -56,6 +93,11 @@ export async function getBulletins(filters = {}) {
             end.setHours(23, 59, 59, 999);
             dateFilter.$lte = end;
         }
+        if (dateFilter.$gte &&
+            dateFilter.$lte &&
+            dateFilter.$gte > dateFilter.$lte) {
+            throw new Error("A data inicial não pode ser posterior à data final.");
+        }
         query.eventDateTime = dateFilter;
     }
     return populateBo(Bulletin.find(query).sort({
@@ -81,36 +123,44 @@ export async function createBulletin(data, userId) {
         ...data,
         protocolNumber,
         status: "RASCUNHO",
-        createdBy: userId
+        createdBy: userId,
+        statusHistory: [
+            {
+                status: "RASCUNHO",
+                changedBy: userId,
+                changedAt: new Date(),
+                note: "Boletim criado como rascunho."
+            }
+        ]
     });
     return getBulletinById(bulletin._id.toString());
 }
 export async function updateBulletin(id, data) {
-    if (data.occurrence &&
-        !mongoose.isValidObjectId(data.occurrence)) {
-        throw new Error("Ocorrência inválida.");
+    const bulletin = await Bulletin.findById(id);
+    if (!bulletin) {
+        return null;
+    }
+    if (bulletin.status !== "RASCUNHO") {
+        throw new Error("Somente boletins em rascunho podem ser editados.");
     }
     if (data.occurrence) {
+        if (!mongoose.isValidObjectId(data.occurrence)) {
+            throw new Error("Ocorrência inválida.");
+        }
         const occurrence = await Occurrence.findById(data.occurrence);
         if (!occurrence) {
             throw new Error("A ocorrência informada não existe.");
         }
     }
-    const bulletin = await Bulletin.findByIdAndUpdate(id, data, {
-        new: true,
-        runValidators: true
-    });
-    if (!bulletin) {
-        return null;
-    }
+    Object.assign(bulletin, data);
+    await bulletin.save();
     return getBulletinById(id);
 }
-export async function updateBulletinStatus(id, status, actor) {
+export async function updateBulletinStatus(id, status, actor, note) {
     const bulletin = await Bulletin.findById(id);
     if (!bulletin) {
         return null;
     }
-    // AGENTE só pode registrar o próprio rascunho.
     if (actor.role === "AGENTE") {
         const isOwner = bulletin.createdBy.toString() === actor.userId;
         if (!isOwner ||
@@ -119,18 +169,44 @@ export async function updateBulletinStatus(id, status, actor) {
             throw new Error("Agente pode registrar apenas seus próprios rascunhos.");
         }
     }
+    else if (actor.role !== "ADMIN" &&
+        actor.role !== "GESTOR") {
+        throw new Error("Perfil sem permissão para tramitar boletins.");
+    }
+    const allowed = allowedTransitions[bulletin.status];
+    if (!allowed.includes(status)) {
+        throw new Error(`Transição inválida: ${bulletin.status} → ${status}.`);
+    }
+    const changedAt = new Date();
     bulletin.status = status;
-    if (status === "REGISTRADO" && !bulletin.registeredAt) {
-        bulletin.registeredAt = new Date();
+    if (status === "REGISTRADO" &&
+        !bulletin.registeredAt) {
+        bulletin.registeredAt = changedAt;
     }
     if (status === "EM_ANALISE" ||
         status === "CONCLUIDO") {
         bulletin.reviewedBy = new mongoose.Types.ObjectId(actor.userId);
-        bulletin.reviewedAt = new Date();
+        bulletin.reviewedAt = changedAt;
     }
+    if (note?.trim()) {
+        bulletin.reviewNotes = note.trim();
+    }
+    bulletin.statusHistory.push({
+        status,
+        changedBy: new mongoose.Types.ObjectId(actor.userId),
+        changedAt,
+        note: note?.trim()
+    });
     await bulletin.save();
     return getBulletinById(id);
 }
 export async function deleteBulletin(id) {
+    const bulletin = await Bulletin.findById(id);
+    if (!bulletin) {
+        return null;
+    }
+    if (bulletin.status !== "RASCUNHO") {
+        throw new Error("Somente boletins em rascunho podem ser excluídos.");
+    }
     return Bulletin.findByIdAndDelete(id);
 }
