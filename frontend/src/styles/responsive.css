@@ -1,0 +1,119 @@
+/* =========================================================
+   RESPONSIVIDADE - MODAIS
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 20px);
+
+    border-radius: 15px;
+  }
+
+  .modal-header {
+    padding: 20px;
+  }
+
+  .modal-header h3 {
+    font-size: 18px;
+  }
+
+  .modal-form {
+    padding: 22px 20px 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   RESPONSIVIDADE - PÁGINAS
+   ========================================================= */
+
+@media (max-width: 800px) {
+  main {
+    padding: 24px 14px;
+  }
+
+  .users-page,
+  .vehicles-page,
+  .occurrences-page,
+  .bulletins-page,
+  .people-page {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 24px;
+
+    padding: 20px;
+  }
+
+  .users-filters,
+  .vehicles-page .users-filters,
+  .occurrences-page .users-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .users-table {
+    min-width: 800px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-header button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   RESPONSIVIDADE - TELAS PEQUENAS
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .users-page,
+  .vehicles-page,
+  .occurrences-page,
+  .bulletins-page {
+    padding: 16px;
+  }
+
+  .modal-header {
+    gap: 12px;
+  }
+
+  .modal-close {
+    margin-left: 0;
+  }
+
+  .modal-actions {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+}
